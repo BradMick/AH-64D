@@ -19,9 +19,11 @@ in pitch and roll, then at 90 and 100: both too hot. The rates below are the one
   on the wings, 0.586 on the stabilator, 0.69 on the fin.
 - **The main rotor's lift and drag tables and the front drag are solved again**: the same power curve, 18,000 lb at sea level, and 9.1 deg
   nose low at 129 kt (NASA TM 108863). The front drag above sea level is solved again against the max range chart.
-- **The tail rotor is fitted for 40 deg/s of yaw each way**, evenly along the pedal, with the real pedal at every speed and 33.5% of it
-  left in the hover. In a normal day's hover full pedal gives about 56.
-  Its `controlMap[]` is gone: the tables carry the whole shape.
+- **Centered pedals hold the aircraft straight on the ground.** 0 pedal is now the tail thrust that cancels the main rotor's torque
+  with the collective full down and the rotor at fly. It was 3.8 times that, so neutral sat far right of center. Level flight now
+  takes 0.33 left in the hover, 0.39 at 20 kt, 0.21 at 40 and 0.05 to 0.11 from 70 to 140. Flown 2026-12-17.
+- **The tail rotor is fitted for 40 deg/s of yaw each way at full pedal.** In a normal day's hover full pedal gives 56 to 59, and
+  full right at 20 kt 66. Three rows: full left, 0 and full right. Its `controlMap[]` is gone.
 - **The side force** is solved again for the real sideslip and the hover's bank.
 - **The stabilator follows its schedule above 57.5 kt.** `heliSimStabTable[]` has its speeds in its first row and HeliSim reads
   them there. HeliSim had its own list, one speed short, so each value was flown at the next speed up: at 80 kt, 7.5 deg trailing

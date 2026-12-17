@@ -11,12 +11,16 @@ Branch `helisim-core-1.6.2`. Needs HeliSim Core 1.6.2.0, not released yet: the t
 |---|---|---|
 | A | The pack brought to Core 1.6.2 | Written 2026-12-16, `hemtt check` clean, flown the same day |
 | B | The airframe: inertia, cone, surface scales, front drag | Written 2026-12-16, flown the same day: NASA's inertia, then the surface scales 0.78 wings, 0.586 stabilator, 0.69 fin. The 0 ft front drag, now 1.300, is solved with the main rotor for NASA's 9.1 deg nose low at 129 kt; the rows above it are solved on it against the max range chart. `coneAngle` is 12 and the mast is as drawn, the author's. The stabilator's schedule carries its own speeds; its angles are the real aircraft's and are not to be changed. No downwash table |
-| C | The targets: 70 pitch / 80 roll / 40 yaw, deg/s, each within 5%, and 33.5% pedal margin in the hover | The author's, 2026-12-16, after flying 120 / 120 / 60 and 90 / 100 / 60 (record 21 to 23) |
+| C | The targets: 70 pitch / 80 roll / 40 yaw, deg/s, each within 5%. From 2026-12-17 the pedal positions are a result, not a target | The author's, 2026-12-16, after flying 120 / 120 / 60 and 90 / 100 / 60 (record 21 to 23) |
 | D | The fit, steps 1 to 12 | Run in full at 70 / 80 / 40, 2026-12-16, the tail too (record 23). Flown 19:34 and accepted. In the rig: 68 to 72 deg/s in pitch, but 78 to 81 aft at 20, 130 and 140 kt, 78 to 81 in roll, 38 to 40 on the pedals past the hover. Full aft with the collective down is 94 in the hover, 53 to 68 from 20 to 120 kt, 38 at 130 and 15 at 140: under the 90 / 100 build's at every speed. The gains on the flown ones: pitch x1.14, roll x1.16, yaw x2.14. Held keys 53 / 60 / 30. Built 19:07 with HeliSim Core |
 | F | The flight | Flown 2026-12-16 16:56 at 120 / 120 / 60, then 18:17 at 90 / 100 / 60: **too hot both times**, the pedals at speed above all (record 21, 22). The 19:07 build at 70 / 80 / 40 flew 19:34: **good, accepted**. The author finds the rate at higher speed still a bit aggressive, but manageable (record 23) |
 
 ## Open
 
+- **The pedals' zero: flown 2026-12-17 and accepted** (record 24, `Arma3_x64_2026-12-17_08-21-54.rpt`). 0 pedal cancels the main rotor's fly torque with
+  the collective full down; full left and full right are the ones flown 2026-12-16 but for full right at 20 kt. Three tail rows, the yaw gains as they were.
+  Centered on the ground at 101% rotor it did not turn; level at 92 kt the pedal is 0.05 left. Right pedal from the hover is much quicker than left: rows
+  at -0.5 and 0.5 are there if it is ever too much.
 - **The airstart: fixed and flown 2026-12-17; the start on the ground is still to fly.** Placed in the air, the aircraft started with both
   engines off, no rotor speed and the collective down, and fell. Flown twice from about 131 ft, 2026-12-16 (`Arma3_x64_2026-12-16_21-40-38.rpt`): 4,822 ft/min down
   after 2.7 s. HeliSim Core started an aircraft running only without systems (`useSystems = 0`).
