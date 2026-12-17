@@ -19,11 +19,12 @@ in pitch and roll, then at 90 and 100: both too hot. The rates below are the one
   on the wings, 0.586 on the stabilator, 0.69 on the fin.
 - **The main rotor's lift and drag tables and the front drag are solved again**: the same power curve, 18,000 lb at sea level, and 9.1 deg
   nose low at 129 kt (NASA TM 108863). The front drag above sea level is solved again against the max range chart.
-- **Centered pedals hold the aircraft straight on the ground.** 0 pedal is now the tail thrust that cancels the main rotor's torque
-  with the collective full down and the rotor at fly. It was 3.8 times that, so neutral sat far right of center. Level flight now
-  takes 0.33 left in the hover, 0.39 at 20 kt, 0.21 at 40 and 0.05 to 0.11 from 70 to 140. Flown 2026-12-17.
-- **The tail rotor is fitted for 40 deg/s of yaw each way at full pedal.** In a normal day's hover full pedal gives 56 to 59, and
-  full right at 20 kt 66. Three rows: full left, 0 and full right. Its `controlMap[]` is gone.
+- **The pedals sit near the real ones in level flight**: 0.33 left in the hover (the author's), 0.18 left at 20 kt and 0.10 right at 40
+  (estimates), 0.23 to 0.28 right from 70 to 100. NASA TM 108863, fig 3(f), has 0.30 at 80 kt and 0.28 at 100. Centered on the ground, the collective down, the tail all but cancels the main
+  rotor: 0.68 kNm nose right is left. It used to push the nose left with 31.7. Flown 2026-12-17.
+- **The tail rotor is fitted for 40 deg/s of yaw each way at full pedal.** In a normal day's hover full pedal gives 57. Three rows: full
+  left, 0 and full right. Its `controlMap[]` is gone. Known: part right pedal is weak past the hover, 6 to 9 deg/s at a quarter from
+  40 kt up and 13 to 24 at half. Flown 2026-12-17.
 - **The side force** is solved again for the real sideslip and the hover's bank.
 - **The stabilator follows its schedule above 57.5 kt.** `heliSimStabTable[]` has its speeds in its first row and HeliSim reads
   them there. HeliSim had its own list, one speed short, so each value was flown at the next speed up: at 80 kt, 7.5 deg trailing
