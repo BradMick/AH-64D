@@ -1,0 +1,42 @@
+# Changelog
+
+The AH-64D's flight model on HeliSim Core. The fit itself, with every command and source, is in HeliSim Core's
+`python/dev/fits/ah64d.txt`.
+
+## Unreleased - HeliSim Core 1.6.2.0
+
+Needs HeliSim Core 1.6.2.0. On an earlier one the cyclic only tilts the disc. Flown 2026-12-16 at 120 deg/s
+in pitch and roll, then at 90 and 100: both too hot. The rates below are the ones flown after that and accepted.
+
+### Flight model
+- **The cyclic's lift is two tables of stick by airspeed**, `pitchLiftCoefTable[]` and `rollLiftCoefTable[]`, in place of
+  `pitchLiftCoef` and `rollLiftCoef`, which HeliSim no longer reads. They are fitted so
+  full stick gives 70 deg/s in pitch and 80 in roll at every speed: 68 to 72 and 78 to 81 in the fitting tool, but for aft stick at
+  20, 130 and 140 kt, 78 to 81. Full aft stick with the collective down gives 94 in the hover, 53 to 68 from 20 to 120 kt, 38 at 130
+  and 15 at 140. The old numbers gave 46 to 132: there is less to 70 kt and from 130 up, and about the same between.
+- **The inertia is NASA's** (TM 108863): 51,468 pitch, 8,583 roll, 52,581 yaw kg m2, with a 2,150 roll-yaw product.
+- **The surfaces are scaled to the real ones**: their areas (USAAEFA 84-10) and the lift of a short span. `dynPressureRatio` is 0.78
+  on the wings, 0.586 on the stabilator, 0.69 on the fin.
+- **The main rotor's lift and drag tables and the front drag are solved again**: the same power curve, 18,000 lb at sea level, and 9.1 deg
+  nose low at 129 kt (NASA TM 108863). The front drag above sea level is solved again against the max range chart.
+- **The tail rotor is fitted for 40 deg/s of yaw each way**, evenly along the pedal, with the real pedal at every speed and 33.5% of it
+  left in the hover. In a normal day's hover full pedal gives about 56.
+  Its `controlMap[]` is gone: the tables carry the whole shape.
+- **The side force** is solved again for the real sideslip and the hover's bank.
+- **The stabilator follows its schedule above 57.5 kt.** `heliSimStabTable[]` has its speeds in its first row and HeliSim reads
+  them there. HeliSim had its own list, one speed short, so each value was flown at the next speed up: at 80 kt, 7.5 deg trailing
+  edge down for 5.1. The angles themselves are not changed.
+
+### Flight controls
+- **The keys and the mouse ask for the AH-64D's own rates**: `rateCommandPitch[]` {15, 53}, `rateCommandRoll[]` {15, 60},
+  `rateCommandYaw[]` {15, 30}, deg/s for a tap and for a held key. On the wheels a held pedal key asks for 20
+  (`autoPedalTaxiRate`).
+- **The SAS, the holds, the keys and auto pedal are scaled for the stronger controls**: pitch x0.72, roll x0.67, the two heading rows
+  x0.70 and the other yaw rows x0.39. Their limits are not changed.
+- **The stick and pedals are drawn where the flight model has them.** Full input now reaches the stop from any trim, and
+  `fza_anim_fnc_getEffInput` takes the position from HeliSim's `bmkhs_fnc_inputGetInterp`.
+
+### Config
+- HeliSim Core's headers are 1.6.2.0's.
+- `casualModeCom[]` removed: nothing reads it.
+- The intro screen asks for HeliSim Core 1.6.2 or later.

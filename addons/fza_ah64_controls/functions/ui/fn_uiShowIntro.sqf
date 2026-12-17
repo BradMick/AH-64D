@@ -21,7 +21,7 @@ private _content = parseText
 <br/>
 <t align='center'><img size='10' image='\fza_ah64_model\tex\intro.jpg'/></t><br/>
 <br/>
-V3.0 moves the flight model and the aircraft systems to HeliSim Core, and brings a new IHADSS helmet and symbology, new radar modes and a VIDEO page. It needs HeliSim Core 1.4.2 or later and CBA_A3 3.16 or later.<br/>
+V3.0 moves the flight model and the aircraft systems to HeliSim Core, and brings a new IHADSS helmet and symbology, new radar modes and a VIDEO page. It needs HeliSim Core 1.6.2 or later and CBA_A3 3.16 or later.<br/>
 <br/>
 <t align='center' size='1.5'>Documentation</t><br/>
 Our documentation continues to be maintained at <a href='https://ah-64d-apache-official-project.github.io/'>https://ah-64d-apache-official-project.github.io</a>. For more information on the mod, we recommend going here.<br/>

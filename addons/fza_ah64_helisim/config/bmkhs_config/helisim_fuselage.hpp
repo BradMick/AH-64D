@@ -7,16 +7,17 @@
         class FuselagePanel01 {
             name          = "fuselageFront";
             facing        = "forward";
-            //0 ft: the sea level fit, 5.2 deg nose low at 90 kt and 7.6 at 130 kt (rig, the whole-aircraft solve).
-            //2,000 ft and up: solved against TASTable's max range points at 18,000 lb, the mean of
-            //the five FATs at each altitude. The 0 ft row is the sea level fit and is not moved.
+            //0 ft: solved 2026-12-16 with the main rotor tables at 18,000 lb for 9.1 deg nose low at 129 kt (NASA TM 108863 fig 3(a), p. 52,
+            //its weight not stated, less the 5 deg fm.p3d is drawn nose up). Flown 2026-12-16
+            //2,000 ft and up: drag_trim.py against TASTable's max range points at 18,000 lb, the mean of the five FATs at each altitude,
+            //solved 2026-12-16 on the 1.300 row. Flown 2026-12-16
             dragCoefTable[] =
             {
-             {   0, 1.528}
-            ,{2000, 1.829}
-            ,{4000, 1.934}
-            ,{6000, 2.109}
-            ,{8000, 2.386}
+             {   0, 1.300}
+            ,{2000, 1.743}
+            ,{4000, 1.896}
+            ,{6000, 2.130}
+            ,{8000, 2.388}
             };
             panels[] =
             {

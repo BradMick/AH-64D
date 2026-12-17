@@ -1,0 +1,24 @@
+# AH-64D flight model - status
+
+Where the refit for HeliSim Core 1.6.2 is, what is open and what is next. The order is HeliSim Core's
+`docs/AIRCRAFT_GUIDE.md`, "Refitting an aircraft, start to finish". The record is `python/dev/fits/ah64d.txt` there.
+
+Branch `helisim-core-1.6.2`. Needs HeliSim Core 1.6.2.0, not released yet: the two ship together.
+
+## Where it is
+
+| Stage | Work | State |
+|---|---|---|
+| A | The pack brought to Core 1.6.2 | Written 2026-12-16, `hemtt check` clean, flown the same day |
+| B | The airframe: inertia, cone, surface scales, front drag | Written 2026-12-16, flown the same day: NASA's inertia, then the surface scales 0.78 wings, 0.586 stabilator, 0.69 fin. The 0 ft front drag, now 1.300, is solved with the main rotor for NASA's 9.1 deg nose low at 129 kt; the rows above it are solved on it against the max range chart. `coneAngle` is 12 and the mast is as drawn, the author's. The stabilator's schedule carries its own speeds; its angles are the real aircraft's and are not to be changed. No downwash table |
+| C | The targets: 70 pitch / 80 roll / 40 yaw, deg/s, each within 5%, and 33.5% pedal margin in the hover | The author's, 2026-12-16, after flying 120 / 120 / 60 and 90 / 100 / 60 (record 21 to 23) |
+| D | The fit, steps 1 to 12 | Run in full at 70 / 80 / 40, 2026-12-16, the tail too (record 23). Flown 19:34 and accepted. In the rig: 68 to 72 deg/s in pitch, but 78 to 81 aft at 20, 130 and 140 kt, 78 to 81 in roll, 38 to 40 on the pedals past the hover. Full aft with the collective down is 94 in the hover, 53 to 68 from 20 to 120 kt, 38 at 130 and 15 at 140: under the 90 / 100 build's at every speed. The gains on the flown ones: pitch x1.14, roll x1.16, yaw x2.14. Held keys 53 / 60 / 30. Built 19:07 with HeliSim Core |
+| F | The flight | Flown 2026-12-16 16:56 at 120 / 120 / 60, then 18:17 at 90 / 100 / 60: **too hot both times**, the pedals at speed above all (record 21, 22). The 19:07 build at 70 / 80 / 40 flew 19:34: **good, accepted**. The author finds the rate at higher speed still a bit aggressive, but manageable (record 23) |
+
+## Open
+
+- **The stabilator is one surface across both sides.** The guide asks for one a side. HeliSim drives the one surface named
+  `stabilator`, so two need a Core change.
+- **No AH-64 source** for the fuselage's side force at 90 deg, for its top, for the blade's flapping inertia or for the hubs' stations.
+- **`cyclicFade[]` acts on low collective at any height**, and the fitting tools leave it out. Taken as a non-issue until it is
+  proven otherwise.

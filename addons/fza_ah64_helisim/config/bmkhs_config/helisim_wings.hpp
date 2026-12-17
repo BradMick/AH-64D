@@ -7,6 +7,9 @@
             numElements    = 4;
             airfoil        = "NACA 4418";
             chordLinePos   = 0.25;
+            //Scale: the real wing outside the fuselage, 4.57 of 5.72 m2 (USAAEFA 84-10 pp. 54-55), over the panels' 4.00,
+            //x short-span lift AR / (AR + 2) at its aspect ratio 4.33, an estimate. Cuts its drag too. Flown 2026-12-16
+            dynPressureRatio = 0.78;
             panels[] =
             {
               {{-2.500, 1.689, 0.104},{-0.500, 1.689, 0.104},{-0.500, 0.711,-0.104},{-2.500, 0.711,-0.104}}
@@ -18,6 +21,8 @@
             numElements    = 4;
             airfoil        = "NACA 4418";
             chordLinePos   = 0.25;
+            //Scale: as the left wing's. Flown 2026-12-16
+            dynPressureRatio = 0.78;
             panels[] =
             {
               {{ 0.500, 1.689, 0.104},{ 2.500, 1.689, 0.104},{ 2.500, 0.711,-0.104},{ 0.500, 0.711,-0.104}}
@@ -29,6 +34,9 @@
             numElements    = 4;
             airfoil        = "NACA 0012";
             chordLinePos   = 0.25;
+            //Scale: 33.36 sq ft, 3.10 m2 (USAAEFA 84-10 p. 54), over the panel's 3.45, x short-span lift AR / (AR + 2) at
+            //its aspect ratio 3.74, an estimate. Cuts its drag too. Flown 2026-12-16
+            dynPressureRatio = 0.586;
             panels[] =
             {
               {{-1.610,-7.150,-0.450},{ 1.610,-7.150,-0.450},{ 1.610,-8.220,-0.450},{-1.610,-8.220,-0.450}}
@@ -40,6 +48,9 @@
             numElements    = 4;
             airfoil        = "AH-64D Vertical Fin";
             chordLinePos   = 0.25;
+            //Scale: the real fin outside the boom, 2.56 of 2.99 m2 (USAAEFA 84-10 p. 54), over the panel's 2.14, x short-span
+            //lift AR / (AR + 2) at its aspect ratio 2.75, an estimate. Cuts its drag too. Flown 2026-12-16
+            dynPressureRatio = 0.69;
             panels[] =
             {
               {{ 0.000,-7.675, 1.775},{ 0.000,-6.275,-0.475},{ 0.000,-7.225,-0.475},{ 0.000,-8.625, 1.775}}
@@ -47,10 +58,12 @@
         };
     };
 
-    //Stabilator incidence, deg. Rows are collective 0..1; columns 30-180 kts.
+    //Stabilator incidence, deg. First row airspeed, kt; rows are collective 0..1. Speeds: the header these rows had in
+    //16ebb70e0 (2025-03-17). Core reads them from 1.6.2. Flown 2026-12-16
     heliSimStabTable[] =
     {
-      {  0.00,-25.00,-15.50, -6.00, -3.00, -3.00, -3.00, -3.00, -3.00, -3.00, -3.00, -3.00, -3.00, -3.00, -3.00, -3.00}
+      { "A/S", 30.00, 40.00, 50.00, 57.50, 60.00, 80.00, 82.50,100.00,115.00,120.00,140.00,150.00,160.00,165.00,180.00}
+     ,{  0.00,-25.00,-15.50, -6.00, -3.00, -3.00, -3.00, -3.00, -3.00, -3.00, -3.00, -3.00, -3.00, -3.00, -3.00, -3.00}
      ,{  0.25,-25.00,-17.50,-10.00, -6.00, -5.70, -3.30, -3.00, -3.00, -3.00, -3.00, -3.00, -3.00, -3.00, -3.00, -3.00}
      ,{  0.50,-25.00,-18.30,-11.60,-10.61,-10.28, -7.63, -7.30, -4.98, -3.00, -3.00, -3.00, -3.00, -3.00, -3.00, -3.00}
      ,{  0.75,-25.00,-21.73,-16.95,-16.00,-15.68,-13.15,-12.83,-10.61, -8.71, -8.07, -5.54, -4.27, -3.00, -3.00, -3.00}

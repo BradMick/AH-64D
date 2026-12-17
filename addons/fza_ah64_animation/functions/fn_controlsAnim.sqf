@@ -5,8 +5,8 @@ Description:
     Drives the pilot stick (cyclic) and collective lever 3D animations.
 
     Uses the same mapping as the flight model (fza_anim_fnc_getEffInput):
-      cyclic = 0   → model at FT trim position (released spring)
-      cyclic = x   → model at trim + x, held at the hard stops
+      cyclic = 0   → model at the force trim position (released spring)
+      cyclic = x   → model x of the way from the trim to the stop on its side
 
 Parameters:
     _heli - The helicopter object [Object]
