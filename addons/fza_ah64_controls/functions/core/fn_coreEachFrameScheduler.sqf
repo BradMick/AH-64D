@@ -19,7 +19,10 @@ private _heli = vehicle player;
 
 if !(alive _heli && (player == driver _heli || player == gunner _heli) && (vehicle player) isKindOf "fza_ah64base" && _heli getVariable ["fza_ah64_aircraftInitialised",false]) exitWith {};
 
+private _start = diag_tickTime;
 {
     [_heli] call _x;
 }
 forEach _tasks;
+//For the flight log's packMs column
+[_heli, "eachFrame", diag_tickTime - _start] call bmkhs_fnc_debugPackCostAdd;

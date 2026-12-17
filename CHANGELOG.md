@@ -36,6 +36,11 @@ in pitch and roll, then at 90 and 100: both too hot. The rates below are the one
 - **The stick and pedals are drawn where the flight model has them.** Full input now reaches the stop from any trim, and
   `fza_anim_fnc_getEffInput` takes the position from HeliSim's `bmkhs_fnc_inputGetInterp`.
 
+### Flight log
+- **The pack's own work each frame is timed** in HeliSim's `packMs` column, in three figures: `perFrame` (performance data and the
+  rotor animation), `eachFrame` (`fza_ah64_eachFrameArray` and the late one) and `draw3D` (`fza_ah64_draw3Darray` and the slow one).
+  Sounds, the TADS cameras and the MPDs' own display handlers are not in it. Flown 2026-12-16.
+
 ### Config
 - HeliSim Core's headers are 1.6.2.0's.
 - `casualModeCom[]` removed: nothing reads it.

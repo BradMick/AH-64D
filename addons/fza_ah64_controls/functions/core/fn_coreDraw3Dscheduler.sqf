@@ -47,16 +47,19 @@ if _rtPass exitWith {};
 // From here on the camera commands describe this frame, not the last (fza_ihadss_fnc_tadsLos)
 fza_ah64_drawnFrame = diag_frameNo;
 
+private _start = diag_tickTime;
 {
     [_heli] call _x;
 }
 forEach fza_ah64_draw3Darray;
 
 if ((diag_tickTime - fza_ah64_overallticker) > _ticker) then {
-    fza_ah64_overallticker = diag_tickTime; 
+    fza_ah64_overallticker = diag_tickTime;
     {
         [_heli] call _x;
     }
     forEach fza_ah64_draw3DarraySlow;
     [_heli] spawn fza_fnc_targetingSensorUpdate;
 };
+//For the flight log's packMs column
+[_heli, "draw3D", diag_tickTime - _start] call bmkhs_fnc_debugPackCostAdd;

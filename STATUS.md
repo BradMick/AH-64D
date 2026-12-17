@@ -17,6 +17,10 @@ Branch `helisim-core-1.6.2`. Needs HeliSim Core 1.6.2.0, not released yet: the t
 
 ## Open
 
+- **The frame rate has dropped: set aside, and not HeliSim's.** The author sees the frames rise whenever the MPDs are out of view. In the
+  20:57 flight, 2026-12-16, a frame took 35.3 ms: 11.7 HeliSim Core, 6.2 the pack's timed work (`packMs`), 17.5 everything else, the
+  MPDs' drawing in it (means). To look at first: `fza_mpd_fnc_htmlPreload` holds six browser pages open on each MPD, and each MPD's own
+  display has one more for the FCR imagery, new on 2026-12-12. Neither has been measured.
 - **The stabilator is one surface across both sides.** The guide asks for one a side. HeliSim drives the one surface named
   `stabilator`, so two need a Core change.
 - **No AH-64 source** for the fuselage's side force at 90 deg, for its top, for the blade's flapping inertia or for the hubs' stations.
