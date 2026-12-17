@@ -36,6 +36,12 @@ in pitch and roll, then at 90 and 100: both too hot. The rates below are the one
 - **The stick and pedals are drawn where the flight model has them.** Full input now reaches the stop from any trim, and
   `fza_anim_fnc_getEffInput` takes the position from HeliSim's `bmkhs_fnc_inputGetInterp`.
 
+### Placed with the engines running
+- **The aircraft starts running, in the air or on the ground.** Flown in the air 2026-12-17; the start on the ground is not logged
+  yet. It started with both engines off, and in the air it fell.
+  HeliSim Core 1.6.2 starts the engines, rotor, hydraulics and buses, and in the air trims the controls. The battery switch is on
+  (`running = 1` in `helisim_controls.hpp`), and the parking brake is released in the air and set on the ground.
+
 ### Flight log
 - **The pack's own work each frame is timed** in HeliSim's `packMs` column, in three figures: `perFrame` (performance data and the
   rotor animation), `eachFrame` (`fza_ah64_eachFrameArray` and the late one) and `draw3D` (`fza_ah64_draw3Darray` and the slow one).
