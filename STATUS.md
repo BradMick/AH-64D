@@ -23,7 +23,9 @@ Branch `helisim-core-1.6.2`. Needs HeliSim Core 1.6.2.0, not released yet: the t
   **Changed 2026-12-17:** Core now does it with systems too, and here the battery switch declares `running = 1`, so it is on.
   In the air the parking brake is released; on the ground it stays set. Flown in the air (`Arma3_x64_2026-12-17_05-07-14.rpt`), placed at
   144 ft: both engines on, 97% torque and 101% rotor from the first row, steady for 12 s, the buses and hydraulics up. It came down at
-  434 ft/min from the first row until the collective moved: the trim holds the sink it finds, it does not stop it.
+  434 ft/min from the first row until the collective moved: the trim holds the sink it finds, it does not stop it. Core now starts it
+  level, with forward speed when it is too heavy to hover: flown the same day at 9,039 kg (`Arma3_x64_2026-12-17_07-40-44.rpt`), level
+  at 20 kt and 99.6% torque.
   To fly: placed on the ground with the engines on.
 - **The frame rate has dropped: set aside, and not HeliSim's.** The author sees the frames rise whenever the MPDs are out of view. In the
   20:57 flight, 2026-12-16, a frame took 35.3 ms: 11.7 HeliSim Core, 6.2 the pack's timed work (`packMs`), 17.5 everything else, the
