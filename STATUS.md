@@ -17,6 +17,10 @@ Branch `helisim-core-1.6.2`. Needs HeliSim Core 1.6.2.0, not released yet: the t
 
 ## Open
 
+- **The airstart does not work: next, before the UH-60.** Placed in the air, the aircraft starts with both engines off, no rotor speed and
+  the collective down, and falls. Flown twice from about 131 ft, 2026-12-16 (`Arma3_x64_2026-12-16_21-40-38.rpt`): 4,822 ft/min down
+  after 2.7 s. HeliSim Core starts an aircraft running only without systems (`useSystems = 0`); for one with systems, like this, it is
+  not built yet. The fix is planned for 2026-12-17, with the OH-6A's torque spike.
 - **The frame rate has dropped: set aside, and not HeliSim's.** The author sees the frames rise whenever the MPDs are out of view. In the
   20:57 flight, 2026-12-16, a frame took 35.3 ms: 11.7 HeliSim Core, 6.2 the pack's timed work (`packMs`), 17.5 everything else, the
   MPDs' drawing in it (means). To look at first: `fza_mpd_fnc_htmlPreload` holds six browser pages open on each MPD, and each MPD's own
