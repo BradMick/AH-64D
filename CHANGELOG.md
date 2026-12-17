@@ -40,10 +40,13 @@ in pitch and roll, then at 90 and 100: both too hot. The rates below are the one
   `fza_anim_fnc_getEffInput` takes the position from HeliSim's `bmkhs_fnc_inputGetInterp`.
 
 ### Placed with the engines running
-- **The aircraft starts running, in the air or on the ground.** Flown in the air 2026-12-17; the start on the ground is not logged
-  yet. It started with both engines off, and in the air it fell.
+- **The aircraft starts running, in the air or on the ground.** Flown 2026-12-17, both. It started with both engines off, and in the air it fell.
   HeliSim Core 1.6.2 starts the engines, rotor, hydraulics and buses, and in the air trims the controls. The battery switch is on
   (`running = 1` in `helisim_controls.hpp`), and the parking brake is released in the air and set on the ground.
+- **Hot Start: a checkbox in the Eden editor.** Ticked, an aircraft placed on the ground with a player aboard starts with its engines
+  running. With nobody aboard, or only AI, it starts cold. Off by default. It is HeliSim Core's `edenAttributes.hpp`. Flown 2026-12-17.
+- **Spawned in the air with nobody aboard, it goes on the ground, cold**, from HeliSim Core 1.6.2. It fell. Known bug, HeliSim Core's
+  to fix: it is on the ground with its engine running, seen 2026-12-17.
 
 ### Flight log
 - **The pack's own work each frame is timed** in HeliSim's `packMs` column, in three figures: `perFrame` (performance data and the

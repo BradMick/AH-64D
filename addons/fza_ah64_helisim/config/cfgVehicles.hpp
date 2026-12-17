@@ -1,4 +1,5 @@
 #include "\bmkhs_helisim\fmOverride.hpp"
+#include "\bmkhs_helisim\edenAttributes.hpp"
 
 class CfgVehicles {
     class Helicopter_Base_F;
@@ -14,6 +15,11 @@ class CfgVehicles {
         maxSpeed      = 298;
         altFullForce  = 0;
         altNoForce    = 0;
+
+        //The editor's Hot Start checkbox, beside fza_ah64_customise's attributes
+        class Attributes {
+            BMKHS_EDEN_HOT_START
+        };
 
         //Core's macro first, then the aircraft's own hitpoint declarations that use it
         #include "\bmkhs_helisim\hitPoints.hpp"

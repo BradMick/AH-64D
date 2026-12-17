@@ -21,7 +21,7 @@ Branch `helisim-core-1.6.2`. Needs HeliSim Core 1.6.2.0, not released yet: the t
   `Arma3_x64_2026-12-17_08-21-54.rpt`). All three tail rows are solved again by HeliSim Core's `tailfit.py`; no gain changed. In the rig full pedal is 39 to 40
   deg/s each way from 20 to 140 kt, right at 20 kt 66 before. A quarter of right pedal at 40 kt is 6, was 32; half is 13, was 37.
   Level at 98 kt the pedal is 0.24 right, 0.27 in the rig. Not flown: full pedal held, right pedal at 40 to 70 kt, a held pedal key in the hover.
-- **The airstart: fixed and flown 2026-12-17; the start on the ground is still to fly.** Placed in the air, the aircraft started with both
+- **The airstart: fixed and flown 2026-12-17, in the air and on the ground.** Placed in the air, the aircraft started with both
   engines off, no rotor speed and the collective down, and fell. Flown twice from about 131 ft, 2026-12-16 (`Arma3_x64_2026-12-16_21-40-38.rpt`): 4,822 ft/min down
   after 2.7 s. HeliSim Core started an aircraft running only without systems (`useSystems = 0`).
   **Changed 2026-12-17:** Core now does it with systems too, and here the battery switch declares `running = 1`, so it is on.
@@ -30,7 +30,10 @@ Branch `helisim-core-1.6.2`. Needs HeliSim Core 1.6.2.0, not released yet: the t
   434 ft/min from the first row until the collective moved: the trim holds the sink it finds, it does not stop it. Core now starts it
   level, with forward speed when it is too heavy to hover: flown the same day at 9,039 kg (`Arma3_x64_2026-12-17_07-40-44.rpt`), level
   at 20 kt and 99.6% torque.
-  To fly: placed on the ground with the engines on.
+  On the ground, Hot Start ticked in the editor with a player aboard, it starts running: flown 2026-12-17
+  (`Arma3_x64_2026-12-17_12-00-23.rpt`), 101% rotor and 19% torque at the first row.
+  **Bug to fix, in HeliSim Core:** placed in the air with nobody aboard, the aircraft goes on the ground after a second, but running and
+  not cold (2026-12-17). What is known is in HeliSim Core's `docs/AIRCRAFT_GUIDE.md`, "Spawned in the air with nobody aboard".
 - **The frame rate has dropped: set aside, and not HeliSim's.** The author sees the frames rise whenever the MPDs are out of view. In the
   20:57 flight, 2026-12-16, a frame took 35.3 ms: 11.7 HeliSim Core, 6.2 the pack's timed work (`packMs`), 17.5 everything else, the
   MPDs' drawing in it (means). To look at first: `fza_mpd_fnc_htmlPreload` holds six browser pages open on each MPD, and each MPD's own
