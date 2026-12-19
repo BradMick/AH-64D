@@ -9,6 +9,12 @@ Needs HeliSim Core 1.6.2.0. On an earlier one the cyclic only tilts the disc. Fl
 in pitch and roll, then at 90 and 100: both too hot. The rates below are the ones flown after that and accepted.
 
 ### Flight model
+- **Full stick is 60 deg/s in pitch and 60 in roll**, the author's, 2026-12-18, after 70 and 80 flew about 20% too hot; the
+  held keys ask 45 and 45, three quarters of it (were 53 and 60). The tables are being fitted again for it from the flown
+  ones, in the guide's order, with HeliSim Core's `rotortables.py` now trimming at the pedal that holds the yaw (it held it at
+  0 before). The sideslip it is fitted to is new, the author's, 2026-12-19: ball centered and wings level from 20 kt, +20 deg
+  at 20 kt and +15.5 at 40, 2.5 at 70 kt rising to 3.3 at 140 (over the YAH-64 test report's figure 23, 2.3 to 3.5 at
+  speed; 6 at 40 kt and 2 to 5 from 70 kt before, with no source). Until the fit is done the pack holds the flown tables and gains. NOT FLOWN.
 - **The fuselage makes its own pitching and yawing moment**: a CM column on the top and side sets, from the CAMRAD II paper's
   wind tunnel slopes (Table 3, 17 and -20 ft3, read per deg), shaped as the OH-6A's. Flown 2026-12-18 19:16.
 - **The cyclic tables and the main rotor's lift and drag tables are solved again** on the fuselage's moments and for the new
@@ -65,3 +71,8 @@ in pitch and roll, then at 90 and 100: both too hot. The rates below are the one
 - HeliSim Core's headers are 1.6.2.0's.
 - `casualModeCom[]` removed: nothing reads it.
 - The intro screen asks for HeliSim Core 1.6.2 or later.
+- Every table in `bmkhs_config` is in HeliSim's one layout (Core's `python/dev/hpp.py`, 2026-12-19). Only the layout
+  changed: each file read back every value the same.
+- `helisim_fuselage.hpp` and `helisim_wings.hpp` written again by Core's aerosurface generator from the same `fm.p3d`
+  (2026-12-19, the test of its write to a pack): every panel corner the same, and the placement it now records added,
+  all zero (`fmPlacement[]` and a `//Placement:` line).

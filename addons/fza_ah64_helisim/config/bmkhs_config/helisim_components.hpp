@@ -231,19 +231,30 @@
     class Consumers {
         class FlightControls {
             variableName = "fltCtrlsSupplied";
-            suppliedBy[] = {{"PRI_HYD", 1260}, {"UTIL_HYD", 1260}};   //psi
+            suppliedBy[] =
+            {
+             { "PRI_HYD", 1260}
+            ,{"UTIL_HYD", 1260}
+            };   //psi
         };
         //The tail rotor needs primary pressure OR utility fluid - it is lost only when
         //both are gone, so this one is an AND across two different units.
         //Hydraulic authority to move it - either circuit will do.
         class TailRotor {
             variableName = "tailRtrSupplied";
-            suppliedBy[] = {{"PRI_HYD", 1260}, {"UTIL_HYD_LEVEL", 0.1}};
+            suppliedBy[] =
+            {
+             {       "PRI_HYD", 1260}
+            ,{"UTIL_HYD_LEVEL",  0.1}
+            };
         };
         //Drive turning it, which is the other way to lose it. Separate because one is an
         //either-or and the other is a chain that must be intact.
         class TailRotorDrive {
             variableName = "tailRtrDriven";
-            suppliedBy[] = {{"TAIL_ROTOR_DRIVE", 0.01}};
+            suppliedBy[] =
+            {
+             {"TAIL_ROTOR_DRIVE", 0.01}
+            };
         };
     };

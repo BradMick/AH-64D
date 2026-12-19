@@ -26,12 +26,42 @@
             //Engine limits
             oilPsiLimits[] = {0.23, 1.20};
             ngMin          = 0.63;
-            ngLimits[]     = {{1.022, 12, 10}, {1.051, 0, 20}};
-            npLimits[]     = {{1.05, 12, 10}, {1.21, 0, 20}};
-            tqLimits[]     = {{1.00, 6, 5}, {1.15, 0, 10}};
-            tgtLimits[]    = {{810, 1800, 1000}, {870, 600, 0}, {878, 0, 0}, {949, 0, 2000}};
-            tqLimitsSe[]   = {{1.10, 150, 10}, {1.22, 6, 2}, {1.25, 0, 4}};
-            tgtLimitsSe[]  = {{810, 1800, 1000}, {870, 600, 0}, {878, 150, 0}, {896, 12, 0}, {949, 0, 2000}};
+            ngLimits[] =
+            {
+             {1.022, 12, 10}
+            ,{1.051,  0, 20}
+            };
+            npLimits[] =
+            {
+             {1.05, 12, 10}
+            ,{1.21,  0, 20}
+            };
+            tqLimits[] =
+            {
+             {1.00, 6,  5}
+            ,{1.15, 0, 10}
+            };
+            tgtLimits[] =
+            {
+             {810, 1800, 1000}
+            ,{870,  600,    0}
+            ,{878,    0,    0}
+            ,{949,    0, 2000}
+            };
+            tqLimitsSe[] =
+            {
+             {1.10, 150, 10}
+            ,{1.22,   6,  2}
+            ,{1.25,   0,  4}
+            };
+            tgtLimitsSe[] =
+            {
+             {810, 1800, 1000}
+            ,{870,  600,    0}
+            ,{878,  150,    0}
+            ,{896,   12,    0}
+            ,{949,    0, 2000}
+            };
 
             //Compressor - stations 2 -> 3.
             class Compressor {
@@ -45,17 +75,18 @@
                 compDragFloor = 0.10;    //finishes the stop - ng^2 alone only asymptotes
 
                 //Airflow trim by FAT, {FAT, multiplier} - dials the engine onto its charts.
-                airflowTable[] = {
-                     {-40, 0.9430}
-                    ,{-30, 0.9486}
-                    ,{-20, 0.9456}
-                    ,{-10, 0.9482}
-                    ,{  0, 0.9156}
-                    ,{ 10, 0.9543}
-                    ,{ 15, 1.0000}
-                    ,{ 20, 1.0567}
-                    ,{ 30, 1.1648}
-                    ,{ 40, 1.2354}
+                airflowTable[] =
+                {
+                 {-40, 0.9430}
+                ,{-30, 0.9486}
+                ,{-20, 0.9456}
+                ,{-10, 0.9482}
+                ,{  0, 0.9156}
+                ,{ 10, 0.9543}
+                ,{ 15, 1.0000}
+                ,{ 20, 1.0567}
+                ,{ 30, 1.1648}
+                ,{ 40, 1.2354}
                 };
 
                 //Start thresholds - discrete events the model branches on.
@@ -124,7 +155,10 @@
                 type   = "pneumatic";
                 torque    = 0.45;               //maximum, on the spool, normalised - then power-limited
                 motoringNg = 0.25;              //starter alone, no fuel
-                gate[] = {{"PNEU", 0.85}};      //the pneumatic circuit's own minValue
+                gate[] =
+                {
+                 {"PNEU", 0.85}
+                };      //the pneumatic circuit's own minValue
             };
         };
         class Engine02 : Engine01 {
