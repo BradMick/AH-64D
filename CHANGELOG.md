@@ -9,6 +9,14 @@ Needs HeliSim Core 1.6.2.0. On an earlier one the cyclic only tilts the disc. Fl
 in pitch and roll, then at 90 and 100: both too hot. The rates below are the ones flown after that and accepted.
 
 ### Flight model
+- **The fuselage makes its own pitching and yawing moment**: a CM column on the top and side sets, from the CAMRAD II paper's
+  wind tunnel slopes (Table 3, 17 and -20 ft3, read per deg), shaped as the OH-6A's. Flown 2026-12-18 19:16.
+- **The cyclic tables and the main rotor's lift and drag tables are solved again** on the fuselage's moments and for the new
+  tail rotor, 2026-12-18, the same rates, command and power curve (Core's `fits/ah64d.txt` 26). Flown 2026-12-18 19:16: pitch and
+  roll, 70 and 80, about 20% too hot, the author.
+- **The tail rotor is fitted again**: the hover trims at 0.60 left pedal (the author's, was 0.33), and full right in the hover is
+  reverse thrust, 163 deg/s at 1 s against 55 left. Full pedal 40 deg/s each way from 20 to 140 kt and hot and heavy, as before.
+  The side force correction solved again with it. Flown 2026-12-18 19:16.
 - **The cyclic's lift is two tables of stick by airspeed**, `pitchLiftCoefTable[]` and `rollLiftCoefTable[]`, in place of
   `pitchLiftCoef` and `rollLiftCoef`, which HeliSim no longer reads. They are fitted so
   full stick gives 70 deg/s in pitch and 80 in roll at every speed: 68 to 72 and 78 to 81 in the fitting tool, but for aft stick at
