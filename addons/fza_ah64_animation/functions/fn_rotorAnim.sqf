@@ -21,7 +21,7 @@ Description:
       • Swashplate translation (trsw, model range -5…+5) ← effective pedal ×5
       • Blade pitch (tr_blade1-4_pitch)                  ← effective pedal
 
-    "Effective" cyclic/pedal replicates bmkhs_fnc_inputGetInterp so the
+    "Effective" cyclic/pedal is bmkhs_fnc_inputFromTrim's so the
     model visuals match the flight model at all trim positions.
 
 Parameters:
@@ -53,9 +53,9 @@ private _rtrRPM     = _heli getVariable ["bmkhs_rtrRpm",          0.0];
 private _rotorPhase = (_heli animationSourcePhase "rotorHUser") mod 1;
 
 // ── Effective values ──────────────────────────────────────────────────────────
-private _effPitch = [_cyclicFwd,  _ftPitch] call fza_anim_fnc_getEffInput;
-private _effRoll  = [_cyclicBank, _ftRoll]  call fza_anim_fnc_getEffInput;
-private _effPedal = [_pedal,      _ftPedal] call fza_anim_fnc_getEffInput;
+private _effPitch = [[_cyclicFwd,  _ftPitch] call bmkhs_fnc_inputFromTrim, -1.0, 1.0] call BIS_fnc_clamp;
+private _effRoll  = [[_cyclicBank, _ftRoll]  call bmkhs_fnc_inputFromTrim, -1.0, 1.0] call BIS_fnc_clamp;
+private _effPedal = [[_pedal,      _ftPedal] call bmkhs_fnc_inputFromTrim, -1.0, 1.0] call BIS_fnc_clamp;
 
 #define CYCLIC_BLADE_PCT  0.5
 #define CYCLIC_PHASE_OFFSET 90

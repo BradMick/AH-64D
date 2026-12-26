@@ -1,0 +1,130 @@
+8165 kg, 0 ft. pitch: 3.7 deg/s for 0.1 of the control; roll: 3.7 deg/s for 0.1 of the control, SAS authority pitch 0.20, roll 0.10.
+
+As written:
+   kt | fwd stick (real) | left stick (real)
+    0 | +0.063    (-0.07) | +0.078     (+0.06)
+   20 | +0.127    (+0.00) | +0.047     (+0.24)
+   40 | +0.112    (+0.02) | +0.004     (+0.23)
+   70 | +0.166    (+0.15) | +0.037     (+0.15)
+   90 | +0.270    (+0.26) | +0.032     (+0.11)
+  100 | +0.339    (+0.33) | +0.032     (+0.11)
+  120 | +0.557    (+0.50) | +0.034     (+0.12)
+  130 | +0.649    (+0.59) | +0.033     (+0.13)
+  140 | +0.766    (+0.68) | +0.043     (+0.15)
+The control in over 0.33 s from the trim, the most rate picked up in 0.7 s, deg/s. 0.1 of it is what is fitted; to the stop is read:
+   kt | 0.1: forward /  aft |  left / right | to the stop: forward /  aft |  left / right | full aft, the collective dropped, 1.5 s
+    0 |        3.8  /  3.6 |   3.6 /  3.6  |                  36  /   35 |    63 /   82  |   87
+   20 |        4.5  /  4.5 |   4.1 /  4.1  |                  38  /   44 |    81 /   96  |   91
+   40 |        4.7  /  4.5 |   4.2 /  4.3  |                  37  /   45 |    85 /   91  |   89
+   70 |        3.7  /  3.7 |   3.7 /  3.7  |                  30  /   42 |    67 /   77  |   63
+   90 |        3.7  /  3.8 |   3.8 /  3.8  |                  26  /   47 |    70 /   79  |   55
+  100 |        3.7  /  3.8 |   3.8 /  3.8  |                  24  /   52 |    74 /   82  |   52
+  120 |        3.8  /  3.8 |   3.9 /  3.9  |                  16  /   64 |    78 /   86  |   47
+  130 |        3.8  /  3.8 |   3.9 /  3.9  |                  13  /   69 |    79 /   86  |   46
+  140 |        3.7  /  3.8 |   3.8 /  3.8  |                   9  /   75 |    72 /   81  |   44
+
+The fit. Solved at 0, 20, 40, 70, 90, 100, 120, 130 kt.
+   140 kt is left out and takes the next slower column: it is past the targets' torque curve, extrapolated.
+
+Pass 1. The small move, deg/s, for 3.7 in pitch, 3.7 in roll, and the trim it starts from:
+   kt | forward / aft            | left / right             |  coll  | fwd stick | left stick | pedal  |  nose  | torque
+    0 |   3.8 /  3.6 on 0.0981     |   3.6 /  3.6 on 0.0756     |  0.638 |  +0.063   |   +0.078   | -0.480 |  +1.35 |   94.0%
+   20 |   4.5 /  4.5 on 0.1321     |   4.1 /  4.1 on 0.1071     |  0.601 |  +0.127   |   +0.047   | -0.357 |  +1.57 |   87.3%
+   40 |   4.7 /  4.5 on 0.1321     |   4.2 /  4.3 on 0.1071     |  0.425 |  +0.112   |   +0.004   | -0.201 |  -0.23 |   62.0%
+   70 |   3.7 /  3.7 on 0.1356     |   3.7 /  3.7 on 0.0917     |  0.336 |  +0.166   |   +0.037   | -0.040 |  -3.41 |   47.9%
+   90 |   3.7 /  3.8 on 0.1566     |   3.8 /  3.8 on 0.1187     |  0.366 |  +0.270   |   +0.032   | -0.023 |  -5.31 |   51.9%
+  100 |   3.7 /  3.8 on 0.1696     |   3.8 /  3.8 on 0.1418     |  0.398 |  +0.339   |   +0.032   | -0.046 |  -6.25 |   55.9%
+  120 |   3.8 /  3.8 on 0.1846     |   3.9 /  3.9 on 0.1706     |  0.515 |  +0.557   |   +0.034   | -0.163 |  -7.48 |   71.9%
+  130 |   3.8 /  3.8 on 0.1920     |   3.9 /  3.9 on 0.1962     |  0.575 |  +0.649   |   +0.033   | -0.245 |  -8.55 |   85.0%
+Pass 1: the worst miss is +1 deg/s at 40 kt, pitch, 4 in all.
+
+20 KT HAS NO TRIM ON PASS 2: it does not balance, with 36 N of force to the left, 16 N of aft force, 10 Nm of nose down moment, 21 Nm of roll right moment, 15 Nm of nose right moment left over.
+   Its cells, pass 1 to pass 2: pitch 0.1321 to 0.1094, roll 0.1071 to 0.0968
+   The trim on the way from the one to the other:
+   of the way |  coll  | fwd stick | left stick | pedal  |  nose  | torque
+        0%     |  0.601 |  +0.127   |   +0.047   | -0.357 |  +1.57 |   87.3%
+       10%     |  0.602 |  +0.127   |   +0.038   | -0.390 |  +1.57 |   87.5%  NO: it does not balance, with 10 N of force to the left, 11 N of forward force, 74 Nm of nose up moment, 11 Nm of roll right moment, 81 Nm of nose right moment left over
+
+20 kt HELD at the last it trims at, pitch 0.1321, roll 0.1071; the other speeds go on.
+
+Pass 2. The small move, deg/s, for 3.7 in pitch, 3.7 in roll, and the trim it starts from:
+   kt | forward / aft            | left / right             |  coll  | fwd stick | left stick | pedal  |  nose  | torque
+    0 |   3.8 /  3.6 on 0.0981     |   3.6 /  3.6 on 0.0777     |  0.638 |  +0.063   |   +0.076   | -0.480 |  +1.34 |   94.0%
+   20 |   4.4 /  4.5 on 0.1321     |   4.1 /  4.1 on 0.1071     |  0.601 |  +0.127   |   +0.047   | -0.357 |  +1.57 |   87.3%
+   40 |   4.2 /  4.0 on 0.1057     |   4.0 /  4.1 on 0.0939     |  0.422 |  +0.129   |   +0.010   | -0.156 |  +0.04 |   61.3%
+   70 |   3.7 /  3.7 on 0.1350     |   3.7 /  3.7 on 0.0912     |  0.336 |  +0.166   |   +0.037   | -0.038 |  -3.40 |   47.9%
+   90 |   3.7 /  3.7 on 0.1549     |   3.7 /  3.8 on 0.1164     |  0.366 |  +0.271   |   +0.033   | -0.020 |  -5.28 |   51.8%
+  100 |   3.7 /  3.8 on 0.1665     |   3.8 /  3.8 on 0.1369     |  0.396 |  +0.341   |   +0.034   | -0.039 |  -6.20 |   55.7%
+  120 |   3.7 /  3.8 on 0.1802     |   3.8 /  3.8 on 0.1616     |  0.511 |  +0.563   |   +0.036   | -0.143 |  -7.36 |   71.2%
+  130 |   3.7 /  3.8 on 0.1870     |   3.8 /  3.8 on 0.1860     |  0.569 |  +0.656   |   +0.036   | -0.220 |  -8.43 |   84.2%
+Pass 2: the worst miss is +1 deg/s at 20 kt, pitch, 2 in all.
+
+Pass 3. The small move, deg/s, for 3.7 in pitch, 3.7 in roll, and the trim it starts from:
+   kt | forward / aft            | left / right             |  coll  | fwd stick | left stick | pedal  |  nose  | torque
+    0 |   3.8 /  3.6 on 0.0981     |   3.7 /  3.7 on 0.0796     |  0.638 |  +0.063   |   +0.075   | -0.480 |  +1.34 |   94.0%
+   20 |   4.4 /  4.5 on 0.1321     |   4.1 /  4.1 on 0.1071     |  0.601 |  +0.127   |   +0.047   | -0.357 |  +1.57 |   87.3%
+   40 |   3.9 /  3.7 on 0.0921     |   3.8 /  3.9 on 0.0830     |  0.420 |  +0.139   |   +0.016   | -0.126 |  +0.20 |   61.0%
+   70 |   3.7 /  3.7 on 0.1347     |   3.7 /  3.7 on 0.0908     |  0.336 |  +0.166   |   +0.037   | -0.037 |  -3.39 |   47.9%
+   90 |   3.7 /  3.7 on 0.1540     |   3.7 /  3.7 on 0.1144     |  0.365 |  +0.271   |   +0.034   | -0.017 |  -5.27 |   51.7%
+  100 |   3.7 /  3.7 on 0.1650     |   3.7 /  3.8 on 0.1325     |  0.395 |  +0.343   |   +0.035   | -0.034 |  -6.18 |   55.5%
+  120 |   3.7 /  3.7 on 0.1783     |   3.8 /  3.8 on 0.1535     |  0.508 |  +0.566   |   +0.038   | -0.133 |  -7.31 |   70.9%
+  130 |   3.7 /  3.7 on 0.1851     |   3.8 /  3.8 on 0.1768     |  0.567 |  +0.659   |   +0.038   | -0.208 |  -8.38 |   83.8%
+Pass 3: the worst miss is +1 deg/s at 20 kt, pitch, 2 in all.
+Solved on pass 3, but past the rate with nothing left to take off:
+   20 kt, pitch: 4 deg/s for 4, +1, on 0.1321, the least it may be. The passes before it: 4, 4
+   20 kt, roll: 4 deg/s for 4, +0, on 0.1071, the least it may be. The passes before it: 4, 4
+
+            pitchLiftCoefTable[] =
+            {
+             {"A/S",      0,     20,     40,     70,     90,    100,    120,    130,    140}
+            ,{-1.00, 0.0981, 0.1321, 0.0921, 0.1347, 0.1540, 0.1650, 0.1783, 0.1851, 0.1851}
+            ,{ 0.00, 0.0981, 0.1321, 0.0921, 0.1347, 0.1540, 0.1650, 0.1783, 0.1851, 0.1851}
+            ,{ 1.00, 0.0981, 0.1321, 0.0921, 0.1347, 0.1540, 0.1650, 0.1783, 0.1851, 0.1851}
+            };
+
+            rollLiftCoefTable[] =
+            {
+             {"A/S",      0,     20,     40,     70,     90,    100,    120,    130,    140}
+            ,{-1.00, 0.0796, 0.1071, 0.0830, 0.0908, 0.1144, 0.1325, 0.1535, 0.1768, 0.1768}
+            ,{ 0.00, 0.0796, 0.1071, 0.0830, 0.0908, 0.1144, 0.1325, 0.1535, 0.1768, 0.1768}
+            ,{ 1.00, 0.0796, 0.1071, 0.0830, 0.0908, 0.1144, 0.1325, 0.1535, 0.1768, 0.1768}
+            };
+helisim_simpleRotor.hpp: pitchLiftCoefTable[] (type main) written, 21 cells changed, logged to D:\AH-64D\addons\fza_ah64_helisim\logs\ah64d_fit_2026-12-25.log
+helisim_simpleRotor.hpp: rollLiftCoefTable[] (type main) written, 24 cells changed, logged to D:\AH-64D\addons\fza_ah64_helisim\logs\ah64d_fit_2026-12-25.log
+
+Check, the new rows in place:
+   kt | fwd stick (real) | left stick (real)
+    0 | +0.063    (-0.07) | +0.074     (+0.06)
+   20 | +0.127    (+0.00) | +0.047     (+0.24)
+   40 | +0.139    (+0.02) | +0.016     (+0.23)
+   70 | +0.166    (+0.15) | +0.037     (+0.15)
+   90 | +0.272    (+0.26) | +0.034     (+0.11)
+  100 | +0.342    (+0.33) | +0.035     (+0.11)
+  120 | +0.566    (+0.50) | +0.038     (+0.12)
+  130 | +0.659    (+0.59) | +0.038     (+0.13)
+  140 | +0.776    (+0.68) | +0.048     (+0.15)
+The control in over 0.33 s from the trim, the most rate picked up in 0.7 s, deg/s. 0.1 of it is what is fitted; to the stop is read:
+   kt | 0.1: forward /  aft |  left / right | to the stop: forward /  aft |  left / right | full aft, the collective dropped, 1.5 s
+    0 |        3.8  /  3.6 |   3.7 /  3.7  |                  36  /   35 |    65 /   84  |   86
+   20 |        4.4  /  4.5 |   4.1 /  4.1  |                  37  /   44 |    81 /   94  |   91
+   40 |        3.9  /  3.7 |   3.8 /  3.9  |                  30  /   37 |    70 /   78  |   74
+   70 |        3.7  /  3.7 |   3.7 /  3.7  |                  30  /   41 |    66 /   76  |   56
+   90 |        3.7  /  3.7 |   3.7 /  3.7  |                  25  /   47 |    68 /   77  |   51
+  100 |        3.7  /  3.7 |   3.7 /  3.8  |                  23  /   51 |    70 /   79  |   49
+  120 |        3.7  /  3.7 |   3.8 /  3.8  |                  15  /   62 |    72 /   80  |   46
+  130 |        3.7  /  3.7 |   3.8 /  3.8  |                  12  /   68 |    72 /   80  |   45
+  140 |        3.6  /  3.7 |   3.6 /  3.6  |                   8  /   73 |    66 /   76  |   43
+
+Full aft with the collective dropped, deg/s, as written to now:
+    0 |  87 to  86
+   20 |  91 to  91
+   40 |  89 to  74   LESS
+   70 |  63 to  56   LESS
+   90 |  55 to  51   LESS
+  100 |  52 to  49
+  120 |  47 to  46
+  130 |  46 to  45
+  140 |  44 to  43
+
+1 PROBLEM - written as reached:
+  - 20 kt held at the last it trims at: it does not balance, with 10 N of force to the left, 11 N of forward force, 74 Nm of nose up moment, 11 Nm of roll right moment, 81 Nm of nose right moment left over

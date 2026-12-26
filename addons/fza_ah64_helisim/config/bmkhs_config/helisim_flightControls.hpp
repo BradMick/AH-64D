@@ -15,17 +15,17 @@
     class FMC {
         class Sas {
             gate[]      = {"bmkhs_fltCtrlsSupplied", "bmkhs_dcBusOn"};
-            pitch[]     = {0.010, 0.0000, 0.000035, 0.00};
-            roll[]      = {0.010, 0.0000, 0.000035, 0.00};
-            yaw[]       = {0.0208, 0.00348, 0.00176, 0.002523};
+            pitch[]     = {0.007838, 0.0000, 0.00002743, 0.00};
+            roll[]      = {0.0132, 0.0000, 0.00004619, 0.00};
+            yaw[]       = {0.02266, 0.00379, 0.001917, 0.002523};
         };
         class AttitudeHold {
             gate[]      = {"bmkhs_fltCtrlsSupplied", "bmkhs_dcBusOn"};
             subModes[]  = {"pos", "vel", "att"};
-            posPitch[]  = {0.077, 0.0036, 0.062, 0.1};     //position / velocity hold
-            posRoll[]   = {0.028, 0.0036, 0.046, 0.1};
-            attPitch[]  = {0.0925, 0.0025, 0.0450, 0.1};
-            attRoll[]   = {0.0400, 0.0015, 0.0180, 0.1};
+            posPitch[]  = {0.06035, 0.002822, 0.04859, 0.1};     //position / velocity hold
+            posRoll[]   = {0.03695, 0.004751, 0.0607, 0.1};
+            attPitch[]  = {0.0725, 0.001958, 0.03527, 0.1};
+            attRoll[]   = {0.0528, 0.00198, 0.02376, 0.1};
         };
         class AltitudeHold {
             gate[]      = {"bmkhs_fltCtrlsSupplied", "bmkhs_dcBusOn"};
@@ -37,26 +37,32 @@
         class HeadingHold {
             gate[]      = {"bmkhs_fltCtrlsSupplied", "bmkhs_dcBusOn"};
             subModes[]  = {"hdg", "yaw", "trn"};
-            hdg[]       = {0.3000, 0.0800, 0.0200, 0.1};
+            hdg[]       = {0.3267, 0.08712, 0.02179, 0.1};
             //Turn coordination. Error is lateral g and the output is clamped to the hold's
             //authority (0.1), so size these against that rather than the +-1 gauge.
-            trn[]       = {1.0000, 0.2400, 1.2000, 0.1};
+            trn[]       = {1.089, 0.2613, 1.308, 0.1};
         };
     };
 
+    //What the keys and the mouse ask, {tap, held} deg/s: held is three quarters of what full control gives,
+    //40 / 70 / 45, so a held key stays off the stops
+    rateCommandPitch[]    = {15, 30};
+    rateCommandRoll[]     = {15, 53};
+    rateCommandYaw[]      = {15, 34};
+    autoPedalTaxiRate     = 20;       //deg/s a held pedal asks on the wheels
     //Keyboard rate command, sized to this aircraft's control authority: control per deg/s of rate error
-    pidRateCommandPitch[] = {0.0300, 0.1500, 0.00030, 1.0};
-    pidRateCommandRoll[]  = {0.0150, 0.0750, 0.00015, 1.0};
-    //Yaw: right pedal has the more travel from the hover's 0.60 left, so the row asks no more of it than left can give.
-    //No ki: it only builds on the right, left is on its stop. Flown 2026-12-23.
-    pidRateCommandYaw[]   = {0.0300, 0.0000, 0.03500, 1.0};
-    //Auto-pedal - the pilot's feet: the limit is the whole pedal (the hover alone takes 0.60 left). Ntt: low enough that
-    //the foot keeps up slowing through 40 kt. Aero: the pilot's own pace, the limit over the 0.70 left 140 kt takes.
-    //Flown 2026-12-23.
-    pidAutoPedalHdg[]   = {0.0400, 0.0080, 0.0400, 1.00};
-    pidAutoPedalNtt[]   = {0.0300, 0.0080, 0.0600, 1.00};
-    pidAutoPedalAero[]  = {2.4000, 8.0000, 0.0300, 0.75};
+    pidRateCommandPitch[] = {0.02351, 0.1176, 0.0002351, 1.0};
+    pidRateCommandRoll[]  = {0.0198, 0.09904, 0.0001979, 1.0};
+    //Yaw: right pedal has the more travel from the hover's 0.48 left, so the row asks no more of it than left can give.
+    //No ki: it only builds on the right, left is on its stop. Flown 2026-12-26.
+    pidRateCommandYaw[]   = {0.03267, 0.0000, 0.03812, 1.0};
+    //Auto-pedal - the pilot's feet: the limit is the whole pedal (the hover alone takes 0.48 left). Ntt: low enough that
+    //the foot keeps up slowing through 40 kt. Aero: the pilot's own pace, the limit over the 0.25 left 140 kt takes.
+    //Flown 2026-12-26.
+    pidAutoPedalHdg[]   = {0.04356, 0.008712, 0.04356, 1.00};
+    pidAutoPedalNtt[]   = {0.03267, 0.008712, 0.06535, 1.00};
+    pidAutoPedalAero[]  = {2.613, 8.712, 0.03267, 0.75};
     //Keyboard auto taxi: cyclic per kt of taxi speed error
-    pidAutoTaxi[]       = {0.05144, 0.01029, 0.0000, 0.15};
+    pidAutoTaxi[]       = {0.04032, 0.008067, 0.0000, 0.15};
     //Its roll, rolling on the wheels: cyclic per deg/s of roll rate, the limit the most cyclic
-    pidAutoTaxiRoll[]   = {0.0000, 0.1000, 0.0000, 0.30};
+    pidAutoTaxiRoll[]   = {0.0000, 0.132, 0.0000, 0.30};
