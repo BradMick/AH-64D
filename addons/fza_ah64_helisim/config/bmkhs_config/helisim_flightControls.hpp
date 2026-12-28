@@ -12,13 +12,13 @@
 //tuning that defines how the aircraft handles - one set does not carry across airframes.
 //Every feature works while the flight controls have pressure - primary, or utility down to
 //the accumulator - and the computer has DC.
-    //kp, ki and kd resized for 80 / 100 / 60 deg/s, one second after full control, from the last build's, flown 2026-12-27: pitch x1.6396, roll x1.0325. Flown 2026-12-27
+//kp, ki and kd are for 80 / 100 / 60 deg/s, one second after full control, each way. Yaw x1.0771 on 2026-12-28, the tail's lift in the hover, old over new; pitch and roll as they were, within 0.4%. Flown 2026-12-28
     class FMC {
         class Sas {
             gate[]      = {"bmkhs_fltCtrlsSupplied", "bmkhs_dcBusOn"};
             pitch[]     = {0.00755, 0, 0.00002643, 0.00};
             roll[]      = {0.01351, 0, 0.00004729, 0.00};
-            yaw[]       = {0.01342, 0.002244, 0.001135, 0.002523};
+            yaw[]       = {0.01445, 0.002417, 0.001223, 0.002523};
         };
         class AttitudeHold {
             gate[]      = {"bmkhs_fltCtrlsSupplied", "bmkhs_dcBusOn"};
@@ -38,10 +38,10 @@
         class HeadingHold {
             gate[]      = {"bmkhs_fltCtrlsSupplied", "bmkhs_dcBusOn"};
             subModes[]  = {"hdg", "yaw", "trn"};
-            hdg[]       = {0.1934, 0.05158, 0.0129, 0.1};
+            hdg[]       = {0.2083, 0.05556, 0.01389, 0.1};
             //Turn coordination. Error is lateral g and the output is clamped to the hold's
             //authority (0.1), so size these against that rather than the +-1 gauge.
-            trn[]       = {0.6449, 0.1547, 0.7743, 0.1};
+            trn[]       = {0.6946, 0.1666, 0.834, 0.1};
         };
     };
 
@@ -50,14 +50,14 @@
     //Keyboard rate command, sized to this aircraft's control authority: control per deg/s of rate error
     pidRateCommandPitch[] = {0.02266, 0.1133, 0.0002266, 1.0};
     pidRateCommandRoll[]  = {0.02028, 0.1014, 0.0002026, 1.0};
-    //Yaw: tuned on loopbench.py for 60 deg/s in the hover, 55 left and 61 right after 2 s. Flown 2026-12-27.
+    //Yaw: tuned on loopbench.py for 60 deg/s in the hover, tested again 2026-12-28: 48 left and 37 right after 3.2 s, the SAS in.
     pidRateCommandYaw[]   = {0.03, 0.01, 0.01, 1.0};
     //Auto-pedal - the pilot's feet: the limit is the whole pedal (the hover alone takes 0.30 left). Ntt: low enough that
     //the foot keeps up slowing through 40 kt. Aero: the pilot's own pace, the limit over the 0.25 left 140 kt takes.
-    //Hdg: on loopbench.py turns stop and ten taps land; one tap gives 0.6 deg in half a second for about 0.8. Flown 2026-12-27.
+    //Hdg: on loopbench.py turns stop and ten taps land; tested again 2026-12-28: every turn stops in 2.1 s, a tap is 1.1 deg.
     pidAutoPedalHdg[]   = {0.03, 0.0075, 0.02, 1.00};
-    pidAutoPedalNtt[]   = {0.01934, 0.005158, 0.03869, 1.00};
-    pidAutoPedalAero[]  = {1.547, 5.158, 0.01934, 0.75};
+    pidAutoPedalNtt[]   = {0.02083, 0.005556, 0.04167, 1.00};
+    pidAutoPedalAero[]  = {1.666, 5.556, 0.02083, 0.75};
     //Keyboard auto taxi: cyclic per kt of taxi speed error
     pidAutoTaxi[]       = {0.03884, 0.007772, 0, 0.15};
     //Its roll, rolling on the wheels: cyclic per deg/s of roll rate, the limit the most cyclic

@@ -19,11 +19,12 @@
     //Maximum gross mass - bounds the fixed test weight
     maxGrossMass      = 10433; //kg, 23,000 lb
 
-    //Inertia tensor about the center of mass, model space (x right, y forward, z up), from the model's geometry
-    //LOD - what Arma turns the aircraft on. inertia[] is its diagonal {pitch, roll, yaw}, inertiaProducts[] its
-    //off-diagonal terms {xy, xz, yz}. Read with useCoreRigidBody.
-    inertia[]         = {66225, 9933, 68326}; //kg m2
-    inertiaProducts[] = {-83, 143, -1921};    //kg m2
+    //Inertia tensor about the center of mass, model space (x right, y forward, z up): inertia[] is its diagonal {pitch, roll, yaw},
+    //inertiaProducts[] its off-diagonal terms {xy, xz, yz}. Read with useCoreRigidBody. At fitGrossMass, 2026-12-28: NASA TM 108863
+    //Table 1 (p. 42), turned 5 deg to fm.p3d's line, {51468, 8583, 52581} and 2150, x 18,000 / 15,400 lb, the weight of its hover flights
+    //(Table 2): what is added is taken as spread as the aircraft is. Flown 2026-12-28.
+    inertia[]         = {60160, 10033, 61463}; //kg m2
+    inertiaProducts[] = {0, 0, 2513};          //kg m2
 
     //Fuselage station datum and CG limits
     fsDatum             = 6.4;      //m, station 0 reference
