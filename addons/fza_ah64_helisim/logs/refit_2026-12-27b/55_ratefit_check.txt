@@ -1,0 +1,29 @@
+8165 kg, 0 ft. pitch: 80 deg/s at full stick; roll: 120 deg/s at full stick.
+
+As written:
+   kt | fwd stick (real) | left stick (real)
+    0 | +0.034    (-0.07) | +0.046     (+0.06)
+   20 | +0.082    (+0.00) | +0.048     (+0.24)
+   40 | +0.078    (+0.02) | +0.007     (+0.23)
+   70 | +0.103    (+0.15) | +0.028     (+0.15)
+   90 | +0.185    (+0.26) | +0.031     (+0.11)
+  100 | does not trim: the pedal is at +1.176 and stops at +1; it does not balance, with 56295 N of force to the left, 8052 Nm of nose up moment left over
+  120 | does not trim: the pedal is at +1.162 and stops at +1; it does not balance, with 9446738 N of force to the left, 83081124 Nm of nose right moment left over
+  130 | does not trim: it does not balance, with 79821 N of force to the left, 199365 Nm of nose down moment, 199531 Nm of nose right moment left over
+  140 | +0.463    (+0.68) | -0.085     (+0.15)
+Turn rate at full stick, deg/s, the SAS off:
+   kt | forward | aft | left | right | aft, the collective on the floor
+    0 |      81 |  76 |  118 |   122 |   66
+   20 |      78 |  77 |  119 |   122 |   64
+   40 |      77 |  76 |  117 |   124 |   62
+   70 |      81 |  82 |  118 |   123 |   66
+   90 |      80 |  81 |  118 |   122 |   62
+  140 |      91 |  91 |  127 |   139 |   79
+Read, not fitted: one second after a full 1 of stick from the trim, held, deg/s, and the net torque that is, inertia x rate / time, N m:
+   kt | forward | aft | left | right |  forward |     aft |    left |   right
+    0 |     125 | 115 |  120 |   127 |   144583 |  133377 |   20788 |   22096
+   20 |     116 | 113 |  119 |   125 |   134060 |  130650 |   20705 |   21739
+   40 |     107 | 108 |  115 |   122 |   123818 |  124831 |   19873 |   21122
+   70 |     140 | 115 |  121 |   124 |   161621 |  132595 |   20958 |   21434
+   90 |     240 | 135 |  119 |   125 |   277403 |  156044 |   20623 |   21663
+  140 |     161 | -165 | -240 |   135 |   185662 | -190163 |  -41607 |   23462

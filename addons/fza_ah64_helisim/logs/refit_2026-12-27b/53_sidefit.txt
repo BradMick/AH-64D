@@ -1,0 +1,20 @@
+8165 kg, 0 ft. Sideslip and bank imposed; the side force fraction solved.
+   kt | sideslip  bank | fraction (pack now) | then trims at: pedal (real)   cyc left (real)   pitch   coll   torque
+    0 |   +0.0    -3.0 |  +0.0248  (+0.0248)  |                -0.296 (-0.600)   +0.046 (+0.06)    +0.78  0.639   94.0% NO: the cells still move after 20 sweeps
+   20 |  +20.0    +0.0 |  +0.0722  (+0.0722)  |                -0.275 (-0.180)   +0.016 (+0.24)    +0.77  0.561   82.7% NO: the cells still move after 20 sweeps
+   40 |  +15.5    +0.0 |  +0.0553  (+0.0553)  |                -0.079 (+0.100)   +0.007 (+0.23)    -0.93  0.426   62.1% NO: the cells still move after 20 sweeps
+   70 |   +2.5    +0.0 |  +0.0526  (+0.0526)  |                +0.008 (+0.225)   +0.028 (+0.15)    -4.45  0.336   47.9% NO: the cells still move after 20 sweeps
+   90 |   +2.7    +0.0 |  +0.0595  (+0.0595)  |                +0.000 (+0.275)   +0.031 (+0.11)    -6.64  0.368   52.0% NO: the cells still move after 20 sweeps
+  120 |   +3.1    +0.0 |  +2.5958  (+0.0835)  |                -0.116 (+0.180)   -0.050 (+0.12)   -22.76  1.010  8555.0% NO: the collective is at +1.010 and stops at +1; it does not balance, with 4524356 N of force to the left, 39332934 Nm of nose right moment left over
+  140 |   +3.3    +0.0 |  -0.2924  (+0.1021)  |                -0.250 (+0.050)   +0.071 (+0.15)   -11.43  0.676  272.9% NO: the cells still move after 20 sweeps
+
+helisim_simpleRotor.hpp: sideForceCorrection[] (type main) written, 2 cells changed, logged to D:\AH-64D\addons\fza_ah64_helisim\logs\refit_2026-12-27b\writes.log
+
+7 PROBLEMS - written as reached:
+  - 0 kt does not solve: the cells still move after 20 sweeps
+  - 20 kt does not solve: the cells still move after 20 sweeps
+  - 40 kt does not solve: the cells still move after 20 sweeps
+  - 70 kt does not solve: the cells still move after 20 sweeps
+  - 90 kt does not solve: the cells still move after 20 sweeps
+  - 120 kt does not solve: the collective is at +1.010 and stops at +1; it does not balance, with 4524356 N of force to the left, 39332934 Nm of nose right moment left over
+  - 140 kt does not solve: the cells still move after 20 sweeps

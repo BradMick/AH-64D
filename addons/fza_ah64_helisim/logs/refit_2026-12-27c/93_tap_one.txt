@@ -1,0 +1,15 @@
+From the 0 kt trim, held at 120 ft: pitch +0.77 bank -3.00 sideslip +0.00 pedal -0.296.
+foot / ball / sideslip / yaw rate (deg/s, + nose right)
+      t     ft | trim pedal held           | pack/pack                 | pack/0.045,0.01125,0.03,1
+     0.0    120 | -0.30 +0.0523  +0.0  -0.0 | -0.30 +0.0523  +0.0  -0.0 | -0.30 +0.0523  +0.0  -0.0
+     0.5    120 | -0.30 +0.0523 -85.5  -0.0 | -0.30 +0.0523 -85.5  -0.0 | -0.30 +0.0523 -85.5  -0.0
+     1.0    120 | -0.30 +0.0523 -85.5  -0.0 | -0.27 +0.0521 -85.6  -0.0 | -0.27 +0.0521 -85.6  -0.0
+     1.5    120 | -0.30 +0.0523 -85.4  -0.0 | -0.31 +0.0517 -87.2  +1.1 | -0.32 +0.0520 -87.0  +1.1
+     2.0    120 | -0.30 +0.0523 -85.2  -0.0 | -0.29 +0.0531 -83.2  +0.3 | -0.29 +0.0532 -82.0  +0.2
+Each press: most yaw rate its way, deg/s; after the release, seconds to stop in, then deg the nose came back and went on; deg moved by the next press
+  press             asks | pack/pack                        | pack/0.045,0.01125,0.03,1
+  R   1.0 for 0.12 s   15 |   1.7  0.1 s  -0.0   0.7   +0.9  |   2.0  0.1 s  -0.0   0.7   +0.9
+largest yaw rate deg/s | largest sideslip deg | largest ball g | seconds the ball is outside 0.006 | foot range | fastest stroke pedal/s
+  trim pedal held               0 |  86.3 | 0.052 |   2.1 | -0.30 .. -0.30 | 0.00
+  pack/pack                     2 |  89.7 | 0.053 |   2.1 | -0.31 .. -0.22 | 0.77
+  pack/0.045,0.01125,0.03,1     2 |  89.7 | 0.053 |   2.1 | -0.32 .. -0.20 | 0.92

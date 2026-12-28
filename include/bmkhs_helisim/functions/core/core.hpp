@@ -86,6 +86,8 @@
 #define VEL_VRS                 24.384
 #define ROTOR_WEIGHT_LIFT_LOSS  0.40    //lift lost per unit of gross weight over the rotor tables' fitted weight
 #define ROTOR_WEIGHT_LIFT_GAIN  0.80    //lift gained per unit of gross weight under it
+#define ROTOR_DAMP_G_GAIN       0.80    //the most a main rotor's damping grows with g, a share of level flight's
+#define ROTOR_DAMP_G_PEAK       2.5     //g over 1 at which it is the most - past it the damping falls off and the nose can dig in
 #define ISA_STD_DAY_AIR_DENSITY 1.225
 
 #define VRS_SCALAR_EXPONENT     0.3
@@ -368,9 +370,10 @@
 #define INPUT_TAKE_TRAVEL             0.01
 //RATE COMMAND, keyboard and mouse cyclic, and the pedal under auto pedal. The control commands a rate and
 //releasing it holds the attitude. It is driven from the error between the commanded rate and the measured body rate.
-//The rates are the pack's rateCommandPitch[] / Roll[] / Yaw[].
+//A held key, and full mouse travel, ask the pack's pitchRate, rollRate and yawRate.
 #define RATECMD_TAP_TIME              0.15    //s - a key down no longer than this is a tap
-#define RATECMD_EASE_YAW              30.0    //deg/s2 - in the hover a held pedal's rate builds from nothing at this, a pilot easing in
+#define RATECMD_TAP_SHARE             0.25    //of the held rate, what a tap asks
+#define RATECMD_EASE_YAW              80.0    //deg/s2 - in the hover a held pedal's rate builds from nothing at this, a pilot easing in
 #define RATECMD_DEADBAND              0.02    //control travel below this is released
 #define RATECMD_HOLD_GAIN             2.0     //deg/s commanded per deg off the held attitude
 #define RATECMD_COAST                 0.2     //s of the rate at release added to the held attitude
@@ -402,6 +405,34 @@
 #define PLACE_EMPTY_HEIGHT            0.5     //m - above the surface under it by more than this is in the air
 #define PLACE_EMPTY_RANGE             5000.0  //m - how far below it a roof or a deck is looked for
 
+//PROPORTIONAL COLLECTIVE, the keyboard's: a key is a climb rate, held inside the engines' continuous limits.
+#define PROPCOLL_CLIMB                2.54    //m/s - 500 fpm, up or down
+#define PROPCOLL_CLIMB_ACC            2.54    //m/s2 - the climb asked for is reached, and left, in 1 s
+#define PROPCOLL_KP                   2.0     //m/s2 of lift per m/s off the climb asked for
+#define PROPCOLL_KI                   1.0     //and per m/s off it, each second
+#define PROPCOLL_ACC_MIN              5.0     //m/s2 per unit of lever - the least the rotor is taken to give
+#define PROPCOLL_SLOPE_STEP           0.05    //lever either side that the lift tables are read at
+#define PROPCOLL_RATE_MAX             0.5     //lever/s, the most the loop moves it
+#define PROPCOLL_KEY_RATE             0.25    //lever/s, a key moving the lever itself, and the fastest it comes down over a limit
+#define PROPCOLL_LEVEL_CLIMB          0.254   //m/s - 50 fpm, under it the aircraft is level
+#define PROPCOLL_LEVEL_TIME           5.0     //s, fast - not level by then, the lever stays where it is
+#define PROPCOLL_HOLD_OUT_KTS         40.0    //kt ground speed - the height held is let go
+#define PROPCOLL_HOLD_IN_KTS          35.0    //and under this held again
+#define PROPCOLL_HOLD_GAIN            0.5     //m/s of climb per m off the height
+#define PROPCOLL_TURN_RATE            3.0     //deg/s - standard rate, past its bank no more lift is added
+#define PROPCOLL_TQ_BAND              0.10    //share of a limit inside which the lever rises slower
+#define PROPCOLL_TGT_BAND             0.05
+#define PROPCOLL_NG_BAND              0.02
+#define PROPCOLL_LIMIT_RATE           0.1     //lever/s a band from the limit, up under it and down over it
+#define PROPCOLL_DROP_MAX             1.0     //lever/s, no engine driving the rotor
+#define PROPCOLL_DROP_PER             4.0     //lever/s per unit of lever still to go
+#define PROPCOLL_DROP_MIN             0.2
+
+//FRAME STEPS. A long frame is worked in steps while Core's rigid body moves the aircraft: the controls, the engines, the
+//rotors and the motion on each. Over about 0.06 s a step, the rate command's roll damping over-corrects and runs away
+//(UH-60, 2026-12-27 11:35 log).
+#define CORE_FRAME_MAX                0.1     //s - the most of a frame that is worked, as Arma's own clock
+#define CORE_STEP_MAX                 0.04    //s - the longest a step is
 //Force-vector debug drawing. This was previously #ifdef __A3_DEBUG__, which is dead
 //code under HEMTT - that macro is hardcoded to 0 in a lookup the #ifdef existence
 //check never consults, so every block was compiled out unconditionally and the

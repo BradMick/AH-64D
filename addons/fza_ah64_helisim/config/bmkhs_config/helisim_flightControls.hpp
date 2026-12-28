@@ -12,20 +12,21 @@
 //tuning that defines how the aircraft handles - one set does not carry across airframes.
 //Every feature works while the flight controls have pressure - primary, or utility down to
 //the accumulator - and the computer has DC.
+    //kp, ki and kd resized for 80 / 100 / 60 deg/s, one second after full control, from the last build's, flown 2026-12-27: pitch x1.6396, roll x1.0325. Flown 2026-12-27
     class FMC {
         class Sas {
             gate[]      = {"bmkhs_fltCtrlsSupplied", "bmkhs_dcBusOn"};
-            pitch[]     = {0.007838, 0.0000, 0.00002743, 0.00};
-            roll[]      = {0.0132, 0.0000, 0.00004619, 0.00};
-            yaw[]       = {0.02561, 0.004283, 0.002166, 0.002523};
+            pitch[]     = {0.00755, 0, 0.00002643, 0.00};
+            roll[]      = {0.01351, 0, 0.00004729, 0.00};
+            yaw[]       = {0.01342, 0.002244, 0.001135, 0.002523};
         };
         class AttitudeHold {
             gate[]      = {"bmkhs_fltCtrlsSupplied", "bmkhs_dcBusOn"};
             subModes[]  = {"pos", "vel", "att"};
-            posPitch[]  = {0.06035, 0.002822, 0.04859, 0.1};     //position / velocity hold
-            posRoll[]   = {0.03695, 0.004751, 0.0607, 0.1};
-            attPitch[]  = {0.0725, 0.001958, 0.03527, 0.1};
-            attRoll[]   = {0.0528, 0.00198, 0.02376, 0.1};
+            posPitch[]  = {0.05814, 0.00272, 0.04683, 0.1};     //position / velocity hold
+            posRoll[]   = {0.03782, 0.004863, 0.06215, 0.1};
+            attPitch[]  = {0.06985, 0.001887, 0.03397, 0.1};
+            attRoll[]   = {0.05406, 0.002028, 0.02433, 0.1};
         };
         class AltitudeHold {
             gate[]      = {"bmkhs_fltCtrlsSupplied", "bmkhs_dcBusOn"};
@@ -37,32 +38,27 @@
         class HeadingHold {
             gate[]      = {"bmkhs_fltCtrlsSupplied", "bmkhs_dcBusOn"};
             subModes[]  = {"hdg", "yaw", "trn"};
-            hdg[]       = {0.3692, 0.09845, 0.02462, 0.1};
+            hdg[]       = {0.1934, 0.05158, 0.0129, 0.1};
             //Turn coordination. Error is lateral g and the output is clamped to the hold's
             //authority (0.1), so size these against that rather than the +-1 gauge.
-            trn[]       = {1.231, 0.2953, 1.478, 0.1};
+            trn[]       = {0.6449, 0.1547, 0.7743, 0.1};
         };
     };
 
-    //What the keys and the mouse ask, {tap, held} deg/s: held is three quarters of what full control gives,
-    //40 / 70 / 45, so a held key stays off the stops
-    rateCommandPitch[]    = {15, 30};
-    rateCommandRoll[]     = {15, 53};
-    rateCommandYaw[]      = {15, 34};
+    //A held key and full mouse travel ask the rotors' pitchRate, rollRate and yawRate, a tap a quarter of it: helisim_simpleRotor.hpp
     autoPedalTaxiRate     = 20;       //deg/s a held pedal asks on the wheels
     //Keyboard rate command, sized to this aircraft's control authority: control per deg/s of rate error
-    pidRateCommandPitch[] = {0.02351, 0.1176, 0.0002351, 1.0};
-    pidRateCommandRoll[]  = {0.0198, 0.09904, 0.0001979, 1.0};
-    //Yaw: right pedal has the more travel from the hover's 0.57 left, so the row asks no more of it than left can give.
-    //No ki: it only builds on the right, left is on its stop. Flown 2026-12-26.
-    pidRateCommandYaw[]   = {0.03692, 0.0000, 0.04308, 1.0};
-    //Auto-pedal - the pilot's feet: the limit is the whole pedal (the hover alone takes 0.57 left). Ntt: low enough that
+    pidRateCommandPitch[] = {0.02266, 0.1133, 0.0002266, 1.0};
+    pidRateCommandRoll[]  = {0.02028, 0.1014, 0.0002026, 1.0};
+    //Yaw: tuned on loopbench.py for 60 deg/s in the hover, 55 left and 61 right after 2 s. Flown 2026-12-27.
+    pidRateCommandYaw[]   = {0.03, 0.01, 0.01, 1.0};
+    //Auto-pedal - the pilot's feet: the limit is the whole pedal (the hover alone takes 0.30 left). Ntt: low enough that
     //the foot keeps up slowing through 40 kt. Aero: the pilot's own pace, the limit over the 0.25 left 140 kt takes.
-    //Flown 2026-12-26.
-    pidAutoPedalHdg[]   = {0.04922, 0.009845, 0.04922, 1.00};
-    pidAutoPedalNtt[]   = {0.03692, 0.009845, 0.07385, 1.00};
-    pidAutoPedalAero[]  = {2.953, 9.845, 0.03692, 0.75};
+    //Hdg: on loopbench.py turns stop and ten taps land; one tap gives 0.6 deg in half a second for about 0.8. Flown 2026-12-27.
+    pidAutoPedalHdg[]   = {0.03, 0.0075, 0.02, 1.00};
+    pidAutoPedalNtt[]   = {0.01934, 0.005158, 0.03869, 1.00};
+    pidAutoPedalAero[]  = {1.547, 5.158, 0.01934, 0.75};
     //Keyboard auto taxi: cyclic per kt of taxi speed error
-    pidAutoTaxi[]       = {0.04032, 0.008067, 0.0000, 0.15};
+    pidAutoTaxi[]       = {0.03884, 0.007772, 0, 0.15};
     //Its roll, rolling on the wheels: cyclic per deg/s of roll rate, the limit the most cyclic
-    pidAutoTaxiRoll[]   = {0.0000, 0.132, 0.0000, 0.30};
+    pidAutoTaxiRoll[]   = {0, 0.1351, 0, 0.30};

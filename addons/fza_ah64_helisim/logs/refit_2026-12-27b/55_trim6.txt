@@ -1,0 +1,16 @@
+8165 kg (18001 lb), 0 ft, density 1.2250. Hold: no sideslip below 40 kt, wings level from it
+   kt | pitch (real)   | bank  (real) | sideslip (real) | pedal   (real)  | cyc fwd (real)  | cyc left (real) | coll  | torque (real)
+    0 |  +0.78 (     ) | -3.00 (-3.0) |   +0.00 (+0.0)  | -0.291 (-0.600) | +0.034 (-0.07)  | +0.046 (+0.06)  | 0.639 |  94.0% ( 94.0)
+   20 |  +0.81 (     ) | -0.05 (+0.0) |   +0.00 (+20.0)  | -0.176 (-0.180) | +0.082 (+0.00)  | +0.048 (+0.24)  | 0.560 |  82.0% ( 82.0)
+   40 |  -0.93 (     ) | +0.00 (+0.0) |  +15.50 (+15.5)  | -0.077 (+0.100) | +0.078 (+0.02)  | +0.007 (+0.23)  | 0.426 |  62.1% ( 62.0)
+   70 |  -4.45 (     ) | +0.00 (+0.0) |   +2.50 (+2.5)  | +0.008 (+0.225) | +0.103 (+0.15)  | +0.028 (+0.15)  | 0.336 |  47.9% ( 48.0)
+   90 |  -6.64 ( -5.0) | +0.00 (+0.0) |   +2.70 (+2.7)  | +0.000 (+0.275) | +0.185 (+0.26)  | +0.031 (+0.11)  | 0.368 |  52.0% ( 52.0)
+  100 |  -4.84 (     ) | +0.00 (+0.0) |  -23.34 (    )  | +1.176 (+0.270) | +0.116 (+0.33)  | +0.084 (+0.11)  | 0.296 |  42.0% ( 56.0) NO: the pedal is at +1.176 and stops at +1; it does not balance, with 56295 N of force to the left, 8052 Nm of nose up moment left over
+  120 |  -4.90 ( -8.0) | +0.00 (+0.0) |  -20.29 (+3.1)  | +1.162 (+0.180) | +0.087 (+0.50)  | +0.052 (+0.12)  | 0.288 |  40.9% ( 72.0) NO: the pedal is at +1.162 and stops at +1; it does not balance, with 9446738 N of force to the left, 83081124 Nm of nose right moment left over
+  130 |  -1.87 (     ) | +0.00 (+0.0) |   -2.57 (    )  | -0.182 (+0.120) | +0.703 (+0.59)  | -0.031 (+0.13)  | 0.155 | 293.4% ( 85.0) NO: it does not balance, with 79821 N of force to the left, 199365 Nm of nose down moment, 199531 Nm of nose right moment left over
+  140 | -10.93 (     ) | +0.00 (+0.0) |  +19.17 (+3.3)  | -0.439 (+0.050) | +0.463 (+0.68)  | -0.085 (+0.15)  | 0.621 | 337.5% (     )
+    0 kt: ball +0.0523 g (lateral force over the weight - not centered at this hold)
+   20 kt: ball +0.0009 g (lateral force over the weight - not centered at this hold)
+  100 kt: ball -0.7031 g (lateral force over the weight - not centered at this hold)
+  120 kt: ball -117.9869 g (lateral force over the weight - not centered at this hold)
+  130 kt: ball -0.9969 g (lateral force over the weight - not centered at this hold)

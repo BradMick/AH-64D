@@ -1,0 +1,64 @@
+/////////////////////////////////////////////////////////////////////////////////////////////
+// Flight Controls //////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////
+    inputLagValue     = 0.95;
+    //Auto taxi pitch floor
+    autoTaxiPitchFloor = -5.0;    //deg
+
+/////////////////////////////////////////////////////////////////////////////////////////////
+// FMC              /////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////
+//Field reference: \bmkhs_helisim\fmc.hpp. PID gains {kp, ki, kd, limit}. These are the
+//tuning that defines how the aircraft handles - one set does not carry across airframes.
+//Every feature works while the flight controls have pressure - primary, or utility down to
+//the accumulator - and the computer has DC.
+    //kp, ki and kd resized for 80 / 100 / 60 deg/s, one second after full control, from the last build's, flown 2026-12-27: pitch x1.6396, roll x1.0325. NOT FLOWN
+    class FMC {
+        class Sas {
+            gate[]      = {"bmkhs_fltCtrlsSupplied", "bmkhs_dcBusOn"};
+            pitch[]     = {0.00755, 0, 0.00002643, 0.00};
+            roll[]      = {0.01351, 0, 0.00004729, 0.00};
+            yaw[]       = {0.01342, 0.002244, 0.001135, 0.002523};
+        };
+        class AttitudeHold {
+            gate[]      = {"bmkhs_fltCtrlsSupplied", "bmkhs_dcBusOn"};
+            subModes[]  = {"pos", "vel", "att"};
+            posPitch[]  = {0.05814, 0.00272, 0.04683, 0.1};     //position / velocity hold
+            posRoll[]   = {0.03782, 0.004863, 0.06215, 0.1};
+            attPitch[]  = {0.06985, 0.001887, 0.03397, 0.1};
+            attRoll[]   = {0.05406, 0.002028, 0.02433, 0.1};
+        };
+        class AltitudeHold {
+            gate[]      = {"bmkhs_fltCtrlsSupplied", "bmkhs_dcBusOn"};
+            rad[]       = {0.015, 0.00003, 0.0015, 0.05};
+            //Vertical speed damped and an integral that works: holds through a turn, where the attitude hold
+            //sits at its authority and the collective is free to pitch the nose
+            bar[]       = {0.015, 0.006, 0.015, 0.15};
+        };
+        class HeadingHold {
+            gate[]      = {"bmkhs_fltCtrlsSupplied", "bmkhs_dcBusOn"};
+            subModes[]  = {"hdg", "yaw", "trn"};
+            hdg[]       = {0.1934, 0.05158, 0.0129, 0.1};
+            //Turn coordination. Error is lateral g and the output is clamped to the hold's
+            //authority (0.1), so size these against that rather than the +-1 gauge.
+            trn[]       = {0.6449, 0.1547, 0.7743, 0.1};
+        };
+    };
+
+    //A held key and full mouse travel ask the rotors' pitchRate, rollRate and yawRate, a tap a quarter of it: helisim_simpleRotor.hpp
+    autoPedalTaxiRate     = 20;       //deg/s a held pedal asks on the wheels
+    //Keyboard rate command, sized to this aircraft's control authority: control per deg/s of rate error
+    pidRateCommandPitch[] = {0.02266, 0.1133, 0.0002266, 1.0};
+    pidRateCommandRoll[]  = {0.02028, 0.1014, 0.0002026, 1.0};
+    //Yaw: tuned on loopbench.py for 60 deg/s in the hover, 55 left and 61 right after 2 s. Flown 2026-12-27, not on this build.
+    pidRateCommandYaw[]   = {0.03, 0.01, 0.01, 1.0};
+    //Auto-pedal - the pilot's feet: the limit is the whole pedal (the hover alone takes 0.30 left). Ntt: low enough that
+    //the foot keeps up slowing through 40 kt. Aero: the pilot's own pace, the limit over the 0.25 left 140 kt takes.
+    //Hdg: on loopbench.py turns stop and ten taps land; one tap gives 0.6 deg in half a second for about 0.8. Flown 2026-12-27, not on this build.
+    pidAutoPedalHdg[]   = {0.03, 0.0075, 0.02, 1.00};
+    pidAutoPedalNtt[]   = {0.01934, 0.005158, 0.03869, 1.00};
+    pidAutoPedalAero[]  = {1.547, 5.158, 0.01934, 0.75};
+    //Keyboard auto taxi: cyclic per kt of taxi speed error
+    pidAutoTaxi[]       = {0.03884, 0.007772, 0, 0.15};
+    //Its roll, rolling on the wheels: cyclic per deg/s of roll rate, the limit the most cyclic
+    pidAutoTaxiRoll[]   = {0, 0.1351, 0, 0.30};
