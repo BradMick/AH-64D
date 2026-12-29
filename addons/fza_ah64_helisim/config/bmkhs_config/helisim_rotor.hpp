@@ -52,5 +52,5 @@
     rotorCollMax[]       = {19,     27};
 
     //Model bindings - the aircraft must provide these selections
-    rotorAnimSource[]    = {"rotorH",       "rotorV"};
+    rotorAnimSource[]    = {"rotorH",       "rotorVUser"};
     rotorHitPoint[]      = {"hithrotor",    "hitvrotor"};
