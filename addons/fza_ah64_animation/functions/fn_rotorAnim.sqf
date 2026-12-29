@@ -16,6 +16,8 @@ Description:
         contribution when RPM < blur threshold (the blades shown, not the blur):
           blade_pitch = collective ± cyclicBladePct × effPitch/effRoll
         Assumed model azimuths: blade1=0°, blade2=90°, blade3=180°, blade4=270°
+      On HeliSim's BET rotor, in single player, the blades cone, flap and feather as
+      it has them (bmkhs_fnc_rotorBladeAngles): blade1-4_flap and blade1-4_pitch, the blur too.
 
     Tail rotor:
       • Swashplate translation (trsw, model range -5…+5) ← effective pedal ×5
@@ -59,25 +61,44 @@ private _effPedal = [[_pedal,      _ftPedal] call bmkhs_fnc_inputFromTrim, -1.0,
 
 #define CYCLIC_BLADE_PCT  0.5
 #define CYCLIC_PHASE_OFFSET 90
+//The BET rotor's blades. Blade 1 is at the nose in the model, mainRotor starts it 45 deg on, and they are numbered along the rotation
+#define BLADE1_PSI         225
+//Full travel of the model's blade animations, deg
+#define BLADE_PITCH_TRAVEL 15
+#define BLADE_FLAP_TRAVEL  10
+//The droop drawn into the model's blades, deg, and the mainRotorRPMUser that has them straight (blade1_rise5)
+#define BLADE_MODEL_DROOP  4.66
+#define BLADE_STRAIGHT_RPM 0.3
 
-if (_rtrRPM < ROTOR_BLUR_RPM) then {
-    private _rotorAz   = _rotorPhase * 360;
-    private _cyclicDir = ([0, 0] getDir [_effRoll, _effPitch]) + CYCLIC_PHASE_OFFSET;
-    private _cyclicMag = [vectorMagnitude [_effPitch, _effRoll], 0, 1] call BIS_fnc_clamp;
-    private _b1 = [_collective - CYCLIC_BLADE_PCT * _cyclicMag * sin((_rotorAz +  45) - _cyclicDir), -1, 1] call BIS_fnc_clamp;
-    private _b2 = [_collective - CYCLIC_BLADE_PCT * _cyclicMag * sin((_rotorAz + 135) - _cyclicDir), -1, 1] call BIS_fnc_clamp;
-    private _b3 = [_collective - CYCLIC_BLADE_PCT * _cyclicMag * sin((_rotorAz + 225) - _cyclicDir), -1, 1] call BIS_fnc_clamp;
-    private _b4 = [_collective - CYCLIC_BLADE_PCT * _cyclicMag * sin((_rotorAz + 315) - _cyclicDir), -1, 1] call BIS_fnc_clamp;
-    [_heli, "blade1_pitch", _b1, true] call fza_anim_fnc_updateAnimations;
-    [_heli, "blade2_pitch", _b2, true] call fza_anim_fnc_updateAnimations;
-    [_heli, "blade3_pitch", _b3, true] call fza_anim_fnc_updateAnimations;
-    [_heli, "blade4_pitch", _b4, true] call fza_anim_fnc_updateAnimations;
+//Single player only: animateSource goes to every machine, and these move every frame
+if (bmkhs_rotorModel == 1 && {!isMultiplayer}) then {
+    private _droop = BLADE_MODEL_DROOP * (1 - (((_heli animationSourcePhase "mainRotorRPMUser") / BLADE_STRAIGHT_RPM) min 1));
+    {
+        ([_heli, 0, BLADE1_PSI + (90 * _forEachIndex) + (360 * _rotorPhase)] call bmkhs_fnc_rotorBladeAngles) params ["_flap", "_pitch"];
+        [_heli, _x + "_flap",  [(_flap + _droop) / BLADE_FLAP_TRAVEL, -1, 1] call BIS_fnc_clamp, true] call fza_anim_fnc_updateAnimations;
+        //+ is leading edge down in the model
+        [_heli, _x + "_pitch", [-_pitch / BLADE_PITCH_TRAVEL, -1, 1] call BIS_fnc_clamp, true] call fza_anim_fnc_updateAnimations;
+    } forEach ["blade1", "blade2", "blade3", "blade4"];
 } else {
-    // Blur state: uniform collective pitch (blades not visible individually)
-    [_heli, "blade1_pitch", _collective, true] call fza_anim_fnc_updateAnimations;
-    [_heli, "blade2_pitch", _collective, true] call fza_anim_fnc_updateAnimations;
-    [_heli, "blade3_pitch", _collective, true] call fza_anim_fnc_updateAnimations;
-    [_heli, "blade4_pitch", _collective, true] call fza_anim_fnc_updateAnimations;
+    if (_rtrRPM < ROTOR_BLUR_RPM) then {
+        private _rotorAz   = _rotorPhase * 360;
+        private _cyclicDir = ([0, 0] getDir [_effRoll, _effPitch]) + CYCLIC_PHASE_OFFSET;
+        private _cyclicMag = [vectorMagnitude [_effPitch, _effRoll], 0, 1] call BIS_fnc_clamp;
+        private _b1 = [_collective - CYCLIC_BLADE_PCT * _cyclicMag * sin((_rotorAz +  45) - _cyclicDir), -1, 1] call BIS_fnc_clamp;
+        private _b2 = [_collective - CYCLIC_BLADE_PCT * _cyclicMag * sin((_rotorAz + 135) - _cyclicDir), -1, 1] call BIS_fnc_clamp;
+        private _b3 = [_collective - CYCLIC_BLADE_PCT * _cyclicMag * sin((_rotorAz + 225) - _cyclicDir), -1, 1] call BIS_fnc_clamp;
+        private _b4 = [_collective - CYCLIC_BLADE_PCT * _cyclicMag * sin((_rotorAz + 315) - _cyclicDir), -1, 1] call BIS_fnc_clamp;
+        [_heli, "blade1_pitch", _b1, true] call fza_anim_fnc_updateAnimations;
+        [_heli, "blade2_pitch", _b2, true] call fza_anim_fnc_updateAnimations;
+        [_heli, "blade3_pitch", _b3, true] call fza_anim_fnc_updateAnimations;
+        [_heli, "blade4_pitch", _b4, true] call fza_anim_fnc_updateAnimations;
+    } else {
+        // Blur state: uniform collective pitch (blades not visible individually)
+        [_heli, "blade1_pitch", _collective, true] call fza_anim_fnc_updateAnimations;
+        [_heli, "blade2_pitch", _collective, true] call fza_anim_fnc_updateAnimations;
+        [_heli, "blade3_pitch", _collective, true] call fza_anim_fnc_updateAnimations;
+        [_heli, "blade4_pitch", _collective, true] call fza_anim_fnc_updateAnimations;
+    };
 };
 
 // ── Tail rotor ───────────────────────────────────────────────────────────────
