@@ -36,6 +36,8 @@
     rotorBladeRootAngle[] = {5.0,   0.0};      //deg
     rotorBladeTwist[]    = {-9,     -8};        //deg
     rotorBladeMass[]     = {72.108, 5.131}; //kg
+    rotorHingeOffset[]   = {0.038,  0.0};      //flap hinge from the mast over the radius, 11 in of 288 in
+    rotorDroopAngle[]    = {3.0,    0.0};      //deg below flat, stopped. TODO: estimate
     rotorDelta3[]        = {0.5,    0.5};      //pitch-flap coupling
 
     //Blade pitch ranges - min / mid / max, deg
