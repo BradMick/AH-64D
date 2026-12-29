@@ -33,6 +33,7 @@
     rotorBladeCutout[]   = {1.15,   0.15};    //m, root cutout
     rotorBladeLength[]   = {7.315,  1.402};  //m
     rotorBladeChord[]    = {0.533,  0.253};  //m
+    rotorBladeRootAngle[] = {5.0,   0.0};      //deg
     rotorBladeTwist[]    = {-9,     -8};        //deg
     rotorBladeMass[]     = {72.108, 5.131}; //kg
     rotorDelta3[]        = {0.5,    0.5};      //pitch-flap coupling
