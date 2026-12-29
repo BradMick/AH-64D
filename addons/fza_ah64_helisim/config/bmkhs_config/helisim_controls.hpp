@@ -13,6 +13,7 @@ class Controls {
     class BattSwitch {
         variableName = "battSwitch";
         rest         = 0;
+        running      = 1;             //on, where the aircraft is placed with its engines running
         wraps        = 1;
         networked    = 1;
         class Positions {

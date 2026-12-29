@@ -18,6 +18,7 @@ Only the headers an AH-64D file actually `#include`s are here:
 | `functions/core/core.hpp` | unit and speed constants - controls preInit, WCA, fuel page, IHADSS |
 | `functions/fuel/fuel.hpp` | fuel thresholds - WCA, `fn_fuelGetData` |
 | `fmOverride.hpp` | `fza_ah64_helisim/config/cfgVehicles.hpp` |
+| `edenAttributes.hpp` | `fza_ah64_helisim/config/cfgVehicles.hpp` |
 | `hitPoints.hpp` | `fza_ah64_helisim/config/cfgVehicles.hpp` |
 | `controlMacros.hpp` | `fza_ah64_helisim/config/CfgUserActions.hpp` |
 
