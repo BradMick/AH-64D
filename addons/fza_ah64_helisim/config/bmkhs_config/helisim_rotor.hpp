@@ -8,7 +8,6 @@
     rotorType[]          = {0,      1};          //0 = main, 1 = tail
     rotorDirection[]     = {0,      0};          //0 = ccw, 1 = cw
     rotorNumBlades[]     = {4,      4};
-    rotorNumElements[]   = {4.0,    4.0};
     rotorMastLength[]    = {0.70,   -0.87};   //m
     rotorGearRatio[]     = {72.291, 14.90};
 
@@ -23,14 +22,7 @@
                           , {0.0, 90.0, 0.0}          //tail disc, deg
                           };
 
-    //Flap response time constants, {longitudinal, lateral} per rotor. These follow from
-    //blade inertia and hinge offset, so they belong to the airframe.
-    rotorFlapTimeConst[] = {
-                            {2.0, 3.0}                //main
-                          , {0.5, 0.5}                //tail
-                          };
     rotorAirfoil[]       = {"NACA 4418", "NACA 0012"};   //section name, see helisim_airfoils.hpp
-    rotorBladeCutout[]   = {1.15,   0.15};    //m, root cutout
     rotorBladeLength[]   = {7.315,  1.402};  //m
     rotorBladeChord[]    = {0.533,  0.253};  //m
     rotorBladeRootAngle[] = {5.0,   0.0};      //deg
@@ -48,8 +40,39 @@
     rotorRollMid[]       = {0,      0};
     rotorRollMax[]       = {7.0,   0};
     rotorCollMin[]       = {1,      -15};
-    rotorCollMid[]       = {0,      0};
+    rotorCollMid[]       = {0,      6};
     rotorCollMax[]       = {19,     27};
+
+    rotorGroundEffect = 3.4274;
+    rotorTorqueCorrection[] =
+    {
+     {  0, 1.3792}
+    ,{ 10, 1.3554}
+    ,{ 20, 1.3707}
+    ,{ 30, 1.3870}
+    ,{ 40, 1.3104}
+    ,{ 50, 1.2405}
+    ,{ 60, 1.2119}
+    ,{ 70, 1.1586}
+    ,{ 80, 1.1426}
+    ,{ 90, 1.1364}
+    ,{100, 1.1415}
+    ,{110, 1.2174}
+    ,{120, 1.2099}
+    ,{130, 1.2182}
+    };
+    rotorSideForceCorrection[] =
+    {
+     {  0, 0.06831}
+    ,{ 20, 0.49401}
+    ,{ 40, 0.26671}
+    ,{ 70, 0.44028}
+    ,{ 90, 0.43587}
+    ,{100, 0.44782}
+    ,{120, 0.49697}
+    ,{130, 0.52193}
+    ,{140, 0.55260}
+    };
 
     //Model bindings - the aircraft must provide these selections
     rotorAnimSource[]    = {"rotorH",       "rotorVUser"};

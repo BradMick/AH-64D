@@ -68,7 +68,7 @@
         class FuselagePanel03 {
             name          = "fuselageSide";
             facing        = "right";
-            //Padfield, Helicopter Flight Dynamics, Table 4B.4 - {angle deg, CL, CD over its 0 deg value}
+            //angle deg, CL, CD
             coefTable[] =
             {
              {-180,  0.000, 0.020}
@@ -77,9 +77,9 @@
             ,{ -90,  0.000, 1.220}
             ,{ -60, -0.620, 1.063}
             ,{ -30, -0.344, 0.199}
-            ,{ -20, -0.116, 0.040}
+            ,{ -20, -0.272, 0.040}
             ,{   0,  0.000, 0.000}
-            ,{  20,  0.117, 0.037}
+            ,{  20,  0.272, 0.037}
             ,{  30,  0.349, 0.191}
             ,{  60,  0.624, 1.061}
             ,{  90,  0.000, 1.220}
