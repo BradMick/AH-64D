@@ -41,9 +41,9 @@
     rotorDelta3[]        = {0.5,    0.5};      //pitch-flap coupling
 
     //Blade pitch ranges - min / mid / max, deg
-    rotorPitchMin[]      = {-10.0,  0};
+    rotorPitchMin[]      = {-13.0,  0};
     rotorPitchMid[]      = {0,      0};
-    rotorPitchMax[]      = {20.0,   0};
+    rotorPitchMax[]      = {24.0,   0};
     rotorRollMin[]       = {-10.5,  0};
     rotorRollMid[]       = {0,      0};
     rotorRollMax[]       = {7.0,   0};
