@@ -45,7 +45,7 @@
         };
     };
 
-    //A held key and full mouse travel ask the rotors' pitchRate, rollRate and yawRate, a tap a quarter of it: helisim_simpleRotor.hpp
+    //A held key and full mouse travel ask the rotors' pitchRate, rollRate and yawRate, a tap a quarter of it: helisim_rotor.hpp
     autoPedalTaxiRate     = 20;       //deg/s a held pedal asks on the wheels
     //Keyboard rate command, sized to this aircraft's control authority: control per deg/s of rate error
     pidRateCommandPitch[] = {0.01133, 0.02266, 0.0001133, 1.0};

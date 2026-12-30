@@ -54,16 +54,13 @@
     //which the floor applies, collective at or above which they are full}. The floor is the
     //authority left in an autorotation. 0.20 is taxi power (30% torque), 0.30 is 48% torque.
     //Required with wheels.
-    cyclicFade[] = {0.5, 0.20, 0.30};
     //Gross mass the main rotor tables were fitted at - 18,000 lb. Core adjusts lift for weight from it.
     fitGrossMass = 8165; //kg
     //The turn rates, deg/s at full control, the SAS off, at fitGrossMass: pitchRate and rollRate in the main rotor, yawRate, the hover
     //against the torque, in the tail. The tools tune to them, and a held key asks them, a tap a quarter. A new number needs a refit.
     //Core writes them to the RPT beside what is typical of the class, pitch / roll / yaw: cargo 10-20 / 20-40 / 20-40,
     //utility 20-35 / 40-65 / 40-60, light 30-45 / 50-80 / 50-80, attack 35-55+ / 70-110+ / 60-95+.
-    rateClass = "attack";
     //Rotor limits, Nr - {normal low, normal high, high rotor, maximum}; below and above normal is transient.
-    nrLimits[] = {0.95, 1.05, 1.06, 1.10};
     class SimpleRotors {
         class SimpleRotor01 {
             type             = "main";

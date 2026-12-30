@@ -3,12 +3,19 @@
 /////////////////////////////////////////////////////////////////////////////////////////////
 //Core reads numRotors and loops. What each row is: AIRCRAFT_GUIDE, "The blade element rotor".
 
+    //rotor speed, of 100%: normal low, normal high, high rotor, maximum
+    nrLimits[] = {0.95, 1.05, 1.06, 1.10};
+    //scale at the floor, collective at the floor, collective at full
+    cyclicFade[] = {0.5, 0.20, 0.30};
+    rateClass = "attack";
+
     numRotors = 2;
     class Rotors {
         class Rotor01 {
             type             = "main";
             direction        = "ccw";
             hitPoint         = "hithrotor";
+            damageRole       = "mainRotor";
             animSource       = "rotorH";
             numBlades        = 4;
             pivot[]          = {0.00, 2.06, 0.000};   //m
@@ -35,6 +42,9 @@
             collMin          =   1.0;
             collMid          =   0.0;
             collMax          =  19.0;
+
+            pitchRate        = 80;        //deg/s
+            rollRate         = 100;
 
             groundEffect     = 4.2730;
             //kt, factor
@@ -65,6 +75,7 @@
             type             = "tail";
             direction        = "ccw";
             hitPoint         = "hitvrotor";
+            damageRole       = "tailRotor";
             animSource       = "rotorVUser";
             numBlades        = 4;
             pivot[]          = {0.00, -6.98, -0.075}; //m
@@ -91,5 +102,7 @@
             collMin          = -15.0;
             collMid          =   6.0;
             collMax          =  27.0;
+
+            yawRate          = 60;        //deg/s
         };
     };

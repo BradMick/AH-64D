@@ -71,7 +71,7 @@ private _effPedal = [[_pedal,      _ftPedal] call bmkhs_fnc_inputFromTrim, -1.0,
 #define BLADE_STRAIGHT_RPM 0.3
 
 //Single player only: animateSource goes to every machine, and these move every frame
-if (bmkhs_rotorModel == 1 && {!isMultiplayer}) then {
+if (!isMultiplayer) then {
     private _droop = BLADE_MODEL_DROOP * (1 - (((_heli animationSourcePhase "mainRotorRPMUser") / BLADE_STRAIGHT_RPM) min 1));
     {
         ([_heli, 0, BLADE1_PSI + (90 * _forEachIndex) + (360 * _rotorPhase)] call bmkhs_fnc_rotorBladeAngles) params ["_flap", "_pitch"];
