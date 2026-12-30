@@ -22,7 +22,7 @@
                           , {0.0, 90.0, 0.0}          //tail disc, deg
                           };
 
-    rotorAirfoil[]       = {"NACA 4418 Mach", "NACA 0012"};   //section name, see helisim_airfoils.hpp
+    rotorAirfoil[]       = {"NACA 23012 Mach", "NACA 0012"};   //section name, see helisim_airfoils.hpp
     rotorBladeLength[]   = {7.315,  1.402};  //m
     rotorBladeChord[]    = {0.533,  0.253};  //m
     rotorBladeRootAngle[] = {2.6,   0.0};      //deg
@@ -43,35 +43,26 @@
     rotorCollMid[]       = {0,      6};
     rotorCollMax[]       = {19,     27};
 
-    rotorGroundEffect = 3.4275;
+    rotorGroundEffect = 3.4958;
    rotorTorqueCorrection[] =
    {
-    {  0, 1.3795}
-   ,{ 10, 1.3499}
-   ,{ 20, 1.3478}
-   ,{ 30, 1.3437}
-   ,{ 40, 1.2839}
-   ,{ 50, 1.2080}
-   ,{ 60, 1.1501}
-   ,{ 70, 1.0718}
-   ,{ 80, 1.0059}
-   ,{ 90, 0.9333}
-   ,{100, 0.8602}
-   ,{110, 0.8320}
-   ,{120, 0.7928}
-   ,{130, 0.7830}
+    {  0, 1.3472}
+   ,{ 20, 1.3344}
+   ,{ 40, 1.3143}
+   ,{ 60, 1.1802}
+   ,{130, 1.1802}
    };
     rotorSideForceCorrection[] =
     {
-     {  0, 0.07043}
-    ,{ 20, 0.49917}
-    ,{ 40, 0.28140}
-    ,{ 70, 0.46403}
-    ,{ 90, 0.46631}
-    ,{100, 0.48050}
-    ,{120, 0.52971}
-    ,{130, 0.55526}
-    ,{140, 0.59151}
+     {  0, 0.07113}
+    ,{ 20, 0.49989}
+    ,{ 40, 0.28160}
+    ,{ 70, 0.43183}
+    ,{ 90, 0.41641}
+    ,{100, 0.42201}
+    ,{120, 0.45079}
+    ,{130, 0.47309}
+    ,{140, 0.49609}
     };
 
     //Model bindings - the aircraft must provide these selections
