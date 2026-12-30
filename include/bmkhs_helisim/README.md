@@ -4,7 +4,7 @@ These are copies of HeliSim Core's headers, committed here so the AH-64D builds
 with nothing but `hemtt build` - no submodule, no junction, no setup step. It is
 the same arrangement as `include/x/cba` and `include/z/ace` beside it.
 
-**Matches HeliSim Core 1.6.2.0,** and requires it: the cyclic's lift tables, the stabilator table's speeds, the keys' rates and the hub's ground effect are read by 1.6.2.0 and not before.
+**Matches HeliSim Core 1.7.0.0,** and requires it: the cyclic's lift tables, the stabilator table's speeds, the keys' rates and the hub's ground effect are read by 1.7.0.0 and not before.
 
 **Do not edit these files here.** Change them in HeliSim Core, then copy them
 back over. The procedure, and why it is done this way, is in HeliSim Core's
