@@ -7,7 +7,6 @@
     nrLimits[] = {0.95, 1.05, 1.06, 1.10};
     //scale at the floor, collective at the floor, collective at full
     cyclicFade[] = {0.5, 0.20, 0.30};
-    rateClass = "attack";
 
     numRotors = 2;
     class Rotors {
