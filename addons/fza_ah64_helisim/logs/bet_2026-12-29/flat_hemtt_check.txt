@@ -1,0 +1,152 @@
+ INFO Config loaded for AH-64D Apache Longbow 3.0.0.0
+ INFO Running checks
+ INFO Validated 50 files for binarization
+ INFO Running hook: pre_build/inline_fcr_display_js.rhai
+ INFO [pre_build/inline_fcr_display_js.rhai] FCR icon atlas: 22 icons
+ INFO Running hook: pre_build/inline_ihadss_js.rhai
+ INFO Running hook: pre_build/inline_manual_js.rhai
+ INFO Running hook: pre_build/inline_minigame_js.rhai
+ INFO Running hook: pre_build/inline_mpd_fcrvideo_js.rhai
+ INFO Running hook: pre_build/inline_mpd_tsd_js.rhai
+ INFO Running hook: pre_build/inline_mpd_video_js.rhai
+ INFO Running hook: pre_build/inline_planner_js.rhai
+ INFO Running hook: pre_build/version_files.rhai
+ INFO [pre_build/version_files.rhai] Generated version.hpp for 34 addons (hash: 0d5a6edf)
+ INFO Rapified 73 addon configs
+ INFO Auto-added 3 units
+ INFO Compiled 631 sqf files
+ INFO Checked 11 stringtables
+ INFO HEMTT 1.25.0 is available, please update
+help[L-S27]: Using `select` with `count`
+   â”Œâ”€ addons/fza_ah64_dms/functions/zone/fn_zoneSplit.sqf:44:38
+   â”‚
+44 â”‚         if (_clean isEqualTo [] || {(_clean # (count _clean - 1)) distance2D _x > 0.01}) then {_clean pushBack _x};
+   â”‚                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   â”‚
+   = try: _clean select -1
+
+
+help[L-S27]: Using `select` with `count`
+   â”Œâ”€ addons/fza_ah64_dms/functions/zone/fn_zoneSplit.sqf:46:55
+   â”‚
+46 â”‚     if (count _clean > 1 && {(_clean # 0) distance2D (_clean # (count _clean - 1)) <= 0.01}) then {_clean deleteAt (count _clean - 1)};
+   â”‚                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   â”‚
+   = try: _clean select -1
+
+
+help[L-S27]: Using `select` with `count`
+    â”Œâ”€ addons/fza_ah64_ihadss/functions/fn_cscopeProfileDraw.sqf:195:44
+    â”‚
+195 â”‚             if (_isOn) then { [_dashStart, _pts # (count _pts - 1), _tex] call _rect; };
+    â”‚                                            ^^^^^^^^^^^^^^^^^^^^^^^
+    â”‚
+    = try: _pts select -1
+
+
+help[L-S27]: Using `select` with `count`
+    â”Œâ”€ addons/fza_ah64_missionplanner/functions/dtc/fn_dtcMapDraw.sqf:156:36
+    â”‚
+156 â”‚         private _ends = [_pts # 0, _pts # (count _pts - 1)];
+    â”‚                                    ^^^^^^^^^^^^^^^^^^^^^^^
+    â”‚
+    = try: _pts select -1
+
+
+help[L-S27]: Using `select` with `count`
+   â”Œâ”€ addons/fza_ah64_mpd/functions/fn_htmlPoints.sqf:46:21
+   â”‚
+46 â”‚     private _name = _parts # (count _parts - 1);
+   â”‚                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   â”‚
+   = try: _parts select -1
+
+
+help[L-S27]: Using `select` with `count`
+   â”Œâ”€ addons/fza_ah64_mpd/functions/fcr/fn_buildFCRTargetsJson.sqf:62:22
+   â”‚
+62 â”‚     private _base  = _parts # (count _parts - 1);
+   â”‚                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   â”‚
+   = try: _parts select -1
+
+
+help[L-S27]: Using `select` with `count`
+   â”Œâ”€ addons/fza_ah64_mpd/functions/tsd/fn_tsdZoneItems.sqf:37:36
+   â”‚
+37 â”‚         private _ends = [_pts # 0, _pts # (count _pts - 1)];
+   â”‚                                    ^^^^^^^^^^^^^^^^^^^^^^^
+   â”‚
+   = try: _pts select -1
+
+
+help[L-S27]: Using `select` with `count`
+   â”Œâ”€ addons/fza_ah64_mpd/functions/video/fn_videoLinesDraw.sqf:83:39
+   â”‚
+83 â”‚         if (_isOn) then {[_dashStart, _pts # (count _pts - 1)] call _rect};
+   â”‚                                       ^^^^^^^^^^^^^^^^^^^^^^^
+   â”‚
+   = try: _pts select -1
+
+
+warning[PW4]: on disk: `/addons/fza_ah64_controls/config/cfgSounds.hpp`
+   â”Œâ”€ addons/fza_ah64_controls/config.cpp:21:11
+   â”‚
+21 â”‚ #include "config\CfgSounds.hpp"
+   â”‚           ^^^^^^^^^^^^^^^^^^^^ on disk: `/addons/fza_ah64_controls/config/cfgSounds.hpp`
+   â”‚
+   = note: HEMTT ignores the case, but other tools on case-sensitive filesystems will not find the file
+
+
+warning[PW4]: on disk: `/addons/fza_ah64_controls/config/cfgMoves.hpp`
+   â”Œâ”€ addons/fza_ah64_controls/config.cpp:22:11
+   â”‚
+22 â”‚ #include "config\CfgMoves.hpp"
+   â”‚           ^^^^^^^^^^^^^^^^^^^ on disk: `/addons/fza_ah64_controls/config/cfgMoves.hpp`
+   â”‚
+   = note: HEMTT ignores the case, but other tools on case-sensitive filesystems will not find the file
+
+
+warning[PW4]: on disk: `/addons/fza_ah64_controls/config/cfgVehicles.hpp`
+   â”Œâ”€ addons/fza_ah64_controls/config.cpp:24:11
+   â”‚
+24 â”‚ #include "config\CfgVehicles.hpp"
+   â”‚           ^^^^^^^^^^^^^^^^^^^^^^ on disk: `/addons/fza_ah64_controls/config/cfgVehicles.hpp`
+   â”‚
+   = note: HEMTT ignores the case, but other tools on case-sensitive filesystems will not find the file
+
+
+warning[PW4]: on disk: `/addons/fza_ah64_controls/config/CfgDistanceFilters.hpp`
+   â”Œâ”€ addons/fza_ah64_controls/config.cpp:32:11
+   â”‚
+32 â”‚ #include "config\cfgDistanceFilters.hpp"
+   â”‚           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ on disk: `/addons/fza_ah64_controls/config/CfgDistanceFilters.hpp`
+   â”‚
+   = note: HEMTT ignores the case, but other tools on case-sensitive filesystems will not find the file
+
+
+warning[PW4]: on disk: `/addons/fza_ah64_customise/CfgVehicles.hpp`
+   â”Œâ”€ addons/fza_ah64_customise/config.cpp:33:11
+   â”‚
+33 â”‚ #include "cfgVehicles.hpp"
+   â”‚           ^^^^^^^^^^^^^^^ on disk: `/addons/fza_ah64_customise/CfgVehicles.hpp`
+   â”‚
+   = note: HEMTT ignores the case, but other tools on case-sensitive filesystems will not find the file
+
+
+warning[PW4]: on disk: `/addons/fza_ah64_customise/CfgFunctions.hpp`
+   â”Œâ”€ addons/fza_ah64_customise/config.cpp:34:11
+   â”‚
+34 â”‚ #include "cfgFunctions.hpp"
+   â”‚           ^^^^^^^^^^^^^^^^ on disk: `/addons/fza_ah64_customise/CfgFunctions.hpp`
+   â”‚
+   = note: HEMTT ignores the case, but other tools on case-sensitive filesystems will not find the file
+
+
+warning[PW4]: on disk: `/addons/fza_ah64_ihadss/uiConfig/welcome.hpp`
+   â”Œâ”€ addons/fza_ah64_ihadss/config.cpp:19:11
+   â”‚
+19 â”‚ #include "uiconfig\welcome.hpp"
+   â”‚           ^^^^^^^^^^^^^^^^^^^^ on disk: `/addons/fza_ah64_ihadss/uiConfig/welcome.hpp`
+   â”‚
+   = note: HEMTT ignores the case, but other tools on case-sensitive filesystems will not find the file
