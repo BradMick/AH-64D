@@ -13,7 +13,6 @@
         class Rotor01 {
             type             = "main";
             direction        = "ccw";
-            hitPoint         = "hithrotor";
             damageRole       = "mainRotor";
             animSource       = "rotorH";
             numBlades        = 4;
@@ -73,7 +72,6 @@
         class Rotor02 {
             type             = "tail";
             direction        = "ccw";
-            hitPoint         = "hitvrotor";
             damageRole       = "tailRotor";
             animSource       = "rotorVUser";
             numBlades        = 4;
