@@ -1,0 +1,49 @@
+﻿                                         light  starter out  peak TGT  at
+before                                   17.0     29.3        657   23.4
+as built                                 11.9     20.5        598   17.9
+starter .315 drag 2.38/.07               11.9     20.5        598   17.9
+same, start fuel .35                     11.9     19.6        619   17.3
+starter .30 only                         11.9     20.5        598   17.9
+starter .27 only                         11.9     20.5        598   17.9
+pack now, no overrides: {'fuelFly': 3.6, 'ffwdGain': 4.0, 'spoolInertia': 3.5, 'starterTorque': 0.45}
+pickup on the pack as written: at stop 111.9 peak 123.8 after 0.35 s Nr low 100.3
+== fuelFly 3.136 ffwdGain 1 spoolInertia 5.0
+cold start: {'light': 17.0, 'cutout': 29.33, 'peak': 656.75, 'tPeak': 23.43, 'ng': 0.62, 'tgt': 488.93, 'tq': 0.11, 'heli': <engine.Heli object at 0x000002B417D27A10>}
+to FLY: Nr 18.7 Ng 53.0 tq 7.2
+pickup at stop 100.2 peak 124.1 after 1.37 s Nr low 98.2 over blades +7.1 | hover pull 98.2 0.40 s -0.9 | auto pull 92.4 Nr 96.5 to 101.0
+power limit at 15 C: most torque 146.8, Ng 100.9, TGT 867 most 868
+power limit at 23 C: most torque 141.4, Ng 99.7, TGT 867 most 868
+power limit at 35 C: most torque 136.3, Ng 98.5, TGT 867 most 868
+collective dropped in 1 s: Nr most 105.0 least 100.9, at 10 s 101.0
+engine 2 out at 60% each: Nr least 97.3, at 10 s 101.0; engine 1 most 129.1, at 10 s 120.0
+gusty load +-15% at 0.5 Hz, lever still: Nr 99.9 to 102.1, torque 43.5 to 76.5
+== fuelFly 3.600 ffwdGain 4 spoolInertia 5.0
+cold start: {'light': 17.0, 'cutout': 29.33, 'peak': 656.75, 'tPeak': 23.43, 'ng': 0.62, 'tgt': 488.93, 'tq': 0.11, 'heli': <engine.Heli object at 0x0000023087097A10>}
+to FLY: Nr 18.7 Ng 53.0 tq 7.2
+pickup at stop 110.7 peak 124.3 after 0.35 s Nr low 100.2 over blades +2.5 | hover pull 98.3 0.40 s -0.6 | auto pull 88.0 Nr 99.0 to 101.4
+power limit at 15 C: most torque 146.9, Ng 100.9, TGT 867 most 868
+power limit at 23 C: most torque 141.3, Ng 99.7, TGT 867 most 869
+power limit at 35 C: most torque 136.3, Ng 98.6, TGT 867 most 871
+collective dropped in 1 s: Nr most 103.6 least 99.8, at 10 s 101.0
+engine 2 out at 60% each: Nr least 98.4, at 10 s 101.0; engine 1 most 130.9, at 10 s 120.0
+gusty load +-15% at 0.5 Hz, lever still: Nr 99.9 to 102.1, torque 43.5 to 76.5
+== fuelFly 3.600 ffwdGain 4 spoolInertia 3.5
+cold start: {'light': 11.9, 'cutout': 20.53, 'peak': 597.84, 'tPeak': 17.85, 'ng': 0.67, 'tgt': 468.12, 'tq': 0.13, 'heli': <engine.Heli object at 0x000001F6CBF27A10>}
+to FLY: Nr 45.0 Ng 63.6 tq 10.9
+pickup at stop 111.9 peak 123.8 after 0.35 s Nr low 100.3 over blades +1.5 | hover pull 98.3 0.36 s -0.5 | auto pull 82.4 Nr 99.5 to 101.5
+power limit at 15 C: most torque 146.7, Ng 100.9, TGT 867 most 868
+power limit at 23 C: most torque 141.4, Ng 99.7, TGT 867 most 869
+power limit at 35 C: most torque 136.4, Ng 98.6, TGT 867 most 871
+collective dropped in 1 s: Nr most 102.3 least 100.0, at 10 s 101.0
+engine 2 out at 60% each: Nr least 98.6, at 10 s 101.0; engine 1 most 130.0, at 10 s 120.0
+gusty load +-15% at 0.5 Hz, lever still: Nr 100.1 to 102.0, torque 42.8 to 77.1
+== fuelFly 3.600 ffwdGain 4 spoolInertia 3.0
+cold start: {'light': 10.2, 'cutout': 17.6, 'peak': 572.82, 'tPeak': 16.0, 'ng': 0.67, 'tgt': 465.88, 'tq': 0.12, 'heli': <engine.Heli object at 0x0000026B901F7A10>}
+to FLY: Nr 53.2 Ng 65.8 tq 9.8
+pickup at stop 112.5 peak 124.5 after 0.39 s Nr low 100.4 over blades +2.4 | hover pull 98.2 0.34 s -0.4 | auto pull 81.6 Nr 99.6 to 101.5
+power limit at 15 C: most torque 146.7, Ng 100.9, TGT 867 most 868
+power limit at 23 C: most torque 141.4, Ng 99.7, TGT 867 most 869
+power limit at 35 C: most torque 136.4, Ng 98.6, TGT 867 most 871
+collective dropped in 1 s: Nr most 102.0 least 100.1, at 10 s 101.0
+engine 2 out at 60% each: Nr least 98.7, at 10 s 101.0; engine 1 most 130.3, at 10 s 120.0
+gusty load +-15% at 0.5 Hz, lever still: Nr 100.1 to 101.9, torque 42.6 to 77.2

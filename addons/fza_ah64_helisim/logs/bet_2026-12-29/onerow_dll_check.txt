@@ -1,0 +1,4 @@
+main by Mach [0.3, 0.5, 0.6, 0.7, 0.8]
+180 compared. ground share down to 0.80
+main largest difference (N, Nm) 5e-07 5e-07 5e-07 5e-07 4.9e-07 5e-07 5e-07 5e-07
+tail largest difference (N, Nm) 4.9e-07 4.9e-07 4.8e-07 5e-07 5e-07 5e-07 4.9e-07 5e-07

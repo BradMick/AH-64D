@@ -1,0 +1,11 @@
+
+Ripple of the gauge in steady flight, lever still, largest less smallest over 3 s, % per engine
+   0 kt   30 fps | gauge 0.01 | before averaging 0.02
+   0 kt   60 fps | gauge 0.00 | before averaging 0.00
+   0 kt  100 fps | gauge 0.00 | before averaging 0.00
+  60 kt   30 fps | gauge 0.26 | before averaging 0.47
+  60 kt   60 fps | gauge 0.04 | before averaging 0.44
+  60 kt  100 fps | gauge 0.01 | before averaging 0.45
+ 120 kt   30 fps | gauge 1.58 | before averaging 3.24
+ 120 kt   60 fps | gauge 0.31 | before averaging 3.32
+ 120 kt  100 fps | gauge 0.20 | before averaging 2.84

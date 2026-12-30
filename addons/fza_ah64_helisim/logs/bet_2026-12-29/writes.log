@@ -319,3 +319,68 @@
 2026-12-29 21:50:06  helisim_rotor.hpp  -  rotorTorqueCorrection[]  0 cells changed
 2026-12-29 21:50:06  helisim_rotor.hpp  -  rotorGroundEffect
     unchanged
+2026-12-29 22:45:00  helisim_airfoils.hpp  name=NACA 4418 Mach  table[]  18 rows, Mach 0.3 0.5 0.6 0.7 0.8
+    Airfoil04 replaced
+    from NACA 4418, lift 1, stall 1, drag 1
+2026-12-29 22:45:04  helisim_rotor.hpp  -  rotorSideForceCorrection[]  8 cells changed
+    row 20, column 1: 0.49917 -> 0.49828
+    row 40, column 1: 0.2814 -> 0.27404
+    row 70, column 1: 0.46403 -> 0.46083
+    row 90, column 1: 0.46631 -> 0.46293
+    row 100, column 1: 0.4805 -> 0.47725
+    row 120, column 1: 0.52971 -> 0.52709
+    row 130, column 1: 0.55526 -> 0.5524
+    row 140, column 1: 0.59151 -> 0.5883
+2026-12-29 22:45:11  helisim_rotor.hpp  -  rotorTorqueCorrection[]  13 cells changed
+    row 10, column 1: 1.3499 -> 1.3531
+    row 20, column 1: 1.3478 -> 1.3605
+    row 30, column 1: 1.3437 -> 1.3655
+    row 40, column 1: 1.2839 -> 1.3114
+    row 50, column 1: 1.208 -> 1.2398
+    row 60, column 1: 1.1501 -> 1.1848
+    row 70, column 1: 1.0718 -> 1.1051
+    row 80, column 1: 1.0059 -> 1.0352
+    row 90, column 1: 0.9333 -> 0.9558
+    row 100, column 1: 0.8602 -> 0.8778
+    row 110, column 1: 0.832 -> 0.8474
+    row 120, column 1: 0.7928 -> 0.806
+    row 130, column 1: 0.783 -> 0.7947
+2026-12-29 22:45:11  helisim_rotor.hpp  -  rotorGroundEffect
+    3.4275 -> 3.318
+2026-12-29 22:45:15  helisim_rotor.hpp  -  rotorSideForceCorrection[]  8 cells changed
+    row 20, column 1: 0.49828 -> 0.49859
+    row 40, column 1: 0.27404 -> 0.27875
+    row 70, column 1: 0.46083 -> 0.46249
+    row 90, column 1: 0.46293 -> 0.46482
+    row 100, column 1: 0.47725 -> 0.47902
+    row 120, column 1: 0.52709 -> 0.52868
+    row 130, column 1: 0.5524 -> 0.55374
+    row 140, column 1: 0.5883 -> 0.5897
+2026-12-29 22:45:23  helisim_rotor.hpp  -  rotorTorqueCorrection[]  7 cells changed
+    row 40, column 1: 1.3114 -> 1.3115
+    row 50, column 1: 1.2398 -> 1.24
+    row 60, column 1: 1.1848 -> 1.185
+    row 70, column 1: 1.1051 -> 1.1052
+    row 80, column 1: 1.0352 -> 1.0353
+    row 100, column 1: 0.8778 -> 0.8779
+    row 110, column 1: 0.8474 -> 0.8475
+2026-12-29 22:45:23  helisim_rotor.hpp  -  rotorGroundEffect
+    unchanged
+2026-12-29 22:45:26  helisim_rotor.hpp  -  rotorSideForceCorrection[]  2 cells changed
+    row 40, column 1: 0.27875 -> 0.27877
+    row 100, column 1: 0.47902 -> 0.47903
+2026-12-29 22:45:33  helisim_rotor.hpp  -  rotorTorqueCorrection[]  0 cells changed
+2026-12-29 22:45:33  helisim_rotor.hpp  -  rotorGroundEffect
+    unchanged
+2026-12-29 22:54:29  helisim_rotor.hpp  -  rotorSideForceCorrection[]  0 cells changed
+2026-12-29 22:54:40  helisim_rotor.hpp  -  rotorTorqueCorrection[]  0 cells changed
+2026-12-29 22:54:40  helisim_rotor.hpp  -  rotorGroundEffect
+    3.318 -> 3.4275
+2026-12-29 22:54:46  helisim_rotor.hpp  -  rotorSideForceCorrection[]  0 cells changed
+2026-12-29 22:54:56  helisim_rotor.hpp  -  rotorTorqueCorrection[]  0 cells changed
+2026-12-29 22:54:56  helisim_rotor.hpp  -  rotorGroundEffect
+    unchanged
+2026-12-29 22:55:00  helisim_rotor.hpp  -  rotorSideForceCorrection[]  0 cells changed
+2026-12-29 22:55:07  helisim_rotor.hpp  -  rotorTorqueCorrection[]  0 cells changed
+2026-12-29 22:55:07  helisim_rotor.hpp  -  rotorGroundEffect
+    unchanged

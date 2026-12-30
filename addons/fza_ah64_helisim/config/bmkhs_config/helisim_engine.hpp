@@ -88,7 +88,7 @@
             //Compressor turbine - stations 4 -> 4.5. Drives the compressor, steps Ng; TGT is read here.
             class CompressorTurbine {
                 turbineEfficiency = 0.88;
-                spoolInertia      = 5.0; //how fast Ng answers a torque change
+                spoolInertia      = 3.5; //how fast Ng answers a torque change
             };
 
             //The free turbine - stations 4.5 -> 5. Np is state with its own torque balance.
@@ -103,12 +103,12 @@
             class Governor {
                 //Minimum fuel the power lever schedules.
                 fuelIdle = 0.784;        //settles Ng at 0.679
-                fuelFly  = 3.136;        //WIDE OPEN - the governor cuts back from here
+                fuelFly  = 3.6;          //WIDE OPEN - the governor cuts back from here
 
                 //Fuel metered at light-off as a fraction of idle fuel. Sets the start PEAK.
                 startFuelBase = 0.25;     //fitted to a real start: lever IDLE at 7 s, 52% at ~30 s, peak TGT 656 C
 
-                ffwdGain = 1.00;         //collective anticipation - the load demand spindle
+                ffwdGain = 4.00;         //collective anticipation - the load demand spindle
 
                 leverTravelTime = 8.0;   //seconds, idle to fly - the fuel ramp, Np and the lever animation
                 loadShareGain   = 8.0;   //how hard an engine below its matched partners trims up to them
