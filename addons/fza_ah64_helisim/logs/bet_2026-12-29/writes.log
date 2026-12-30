@@ -463,3 +463,98 @@
 2026-12-30 09:27:17  helisim_flightControls.hpp  -  pidRateCommandPitch[], pidRateCommandRoll[]
     pitch kp, kd: 0.02266, 0.0002266 -> 0.01133, 0.0001133
     roll kp, kd: 0.02028, 0.0002026 -> 0.01014, 0.0001013
+2026-12-30 11:38:34  helisim_airfoils.hpp  name=Modern Blade Table  table[]  35 cells changed
+    row 5.5, column 6: 0.0102 -> 0.026
+    row 5.5, column 7: 0.01121 -> 0.027
+    row 5.5, column 8: 0.01157 -> 0.028
+    row 5.5, column 9: 0.01635 -> 0.034
+    row 5.5, column 10: 0.08335 -> 0.1
+    row 7, column 6: 0.01104 -> 0.036
+    row 7, column 7: 0.0118 -> 0.039
+    row 7, column 8: 0.0127 -> 0.042
+    row 7, column 9: 0.02791 -> 0.062
+    row 7, column 10: 0.17656 -> 0.205
+    row 9, column 6: 0.01164 -> 0.053
+    row 9, column 7: 0.01401 -> 0.061
+    row 9, column 8: 0.02658 -> 0.077
+    row 9, column 9: 0.13507 -> 0.18
+    row 9, column 10: 0.22554 -> 0.27
+    row 10.5, column 6: 0.01235 -> 0.068
+    row 10.5, column 7: 0.02349 -> 0.086
+    row 10.5, column 8: 0.11942 -> 0.165
+    row 10.5, column 9: 0.17169 -> 0.222
+    row 10.5, column 10: 0.25352 -> 0.304
+    row 12, column 6: 0.01426 -> 0.087
+    row 12, column 7: 0.11299 -> 0.164
+    row 12, column 8: 0.15921 -> 0.21
+    row 12, column 9: 0.19948 -> 0.253
+    row 12, column 10: 0.28484 -> 0.337
+    row 14, column 6: 0.02734 -> 0.125
+    row 14, column 7: 0.16645 -> 0.215
+    row 14, column 8: 0.19753 -> 0.25
+    row 14, column 9: 0.24116 -> 0.293
+    row 14, column 10: 0.32839 -> 0.378
+    row 15.5, column 6: 0.12044 -> 0.21
+    row 15.5, column 7: 0.19422 -> 0.243
+    row 15.5, column 8: 0.22879 -> 0.277
+    row 15.5, column 9: 0.27377 -> 0.322
+    row 15.5, column 10: 0.36236 -> 0.41
+2026-12-30 11:38:34  helisim_simpleRotor.hpp  -  drivetrainDrag
+    none -> 0.08
+2026-12-30 11:38:37  helisim_rotor.hpp  type=main  sideForceCorrection[]  9 cells changed
+    row 0, column 1: 0.07113 -> 0.15057
+    row 20, column 1: 0.49989 -> 0.51301
+    row 40, column 1: 0.2816 -> 0.33759
+    row 70, column 1: 0.43183 -> 0.45719
+    row 90, column 1: 0.41641 -> 0.44402
+    row 100, column 1: 0.42201 -> 0.44855
+    row 120, column 1: 0.45079 -> 0.47241
+    row 130, column 1: 0.47309 -> 0.49177
+    row 140, column 1: 0.49609 -> 0.51379
+2026-12-30 11:38:47  helisim_rotor.hpp  type=main  torqueCorrection[]  5 cells changed
+    row 0, column 1: 1.3472 -> 1.0432
+    row 20, column 1: 1.3344 -> 1.0033
+    row 40, column 1: 1.3143 -> 0.9235
+    row 60, column 1: 1.1802 -> 0.8321
+    row 130, column 1: 1.1802 -> 0.8321
+2026-12-30 11:38:47  helisim_rotor.hpp  type=main  groundEffect
+    3.4958 -> 4.3285
+2026-12-30 11:38:49  helisim_rotor.hpp  type=main  sideForceCorrection[]  9 cells changed
+    row 0, column 1: 0.15057 -> 0.03244
+    row 20, column 1: 0.51301 -> 0.50456
+    row 40, column 1: 0.33759 -> 0.2658
+    row 70, column 1: 0.45719 -> 0.43926
+    row 90, column 1: 0.44402 -> 0.41719
+    row 100, column 1: 0.44855 -> 0.41947
+    row 120, column 1: 0.47241 -> 0.44183
+    row 130, column 1: 0.49177 -> 0.46236
+    row 140, column 1: 0.51379 -> 0.48287
+2026-12-30 11:39:01  helisim_rotor.hpp  type=main  torqueCorrection[]  4 cells changed
+    row 0, column 1: 1.0432 -> 1.044
+    row 40, column 1: 0.9235 -> 0.9184
+    row 60, column 1: 0.8321 -> 0.8315
+    row 130, column 1: 0.8321 -> 0.8315
+2026-12-30 11:39:01  helisim_rotor.hpp  type=main  groundEffect
+    4.3285 -> 4.3323
+2026-12-30 11:39:04  helisim_rotor.hpp  type=main  sideForceCorrection[]  8 cells changed
+    row 0, column 1: 0.03244 -> 0.03285
+    row 40, column 1: 0.2658 -> 0.26444
+    row 70, column 1: 0.43926 -> 0.43923
+    row 90, column 1: 0.41719 -> 0.41713
+    row 100, column 1: 0.41947 -> 0.4194
+    row 120, column 1: 0.44183 -> 0.44175
+    row 130, column 1: 0.46236 -> 0.46229
+    row 140, column 1: 0.48287 -> 0.48279
+2026-12-30 11:39:15  helisim_rotor.hpp  type=main  torqueCorrection[]  1 cell changed
+    row 40, column 1: 0.9184 -> 0.9183
+2026-12-30 11:39:15  helisim_rotor.hpp  type=main  groundEffect
+    unchanged
+2026-12-30 11:39:18  helisim_rotor.hpp  type=main  sideForceCorrection[]  1 cell changed
+    row 40, column 1: 0.26444 -> 0.26441
+2026-12-30 11:39:30  helisim_rotor.hpp  type=main  torqueCorrection[]  0 cells changed
+2026-12-30 11:39:30  helisim_rotor.hpp  type=main  groundEffect
+    unchanged
+2026-12-30 11:42:41  helisim_engine.hpp  -  drivetrainDrag
+    0.08, from helisim_simpleRotor.hpp
+2026-12-30 11:44:41  bmkhs_ah64_config.hpp  -  drivetrainDrag
+    0.08, from helisim_engine.hpp

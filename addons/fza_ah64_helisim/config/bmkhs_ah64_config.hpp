@@ -14,6 +14,9 @@ class BMKHS_HeliSim {
     //count comes from there and this is the fallback.
     numEngines = 2;
 
+    //Gearboxes, shafts and accessories, of each engine's 100% torque.
+    drivetrainDrag = 0.08;
+
     #include "bmkhs_config\helisim_airfoils.hpp"
     #include "bmkhs_config\helisim_components.hpp"
     #include "bmkhs_config\helisim_controls.hpp"
