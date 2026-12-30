@@ -1,0 +1,6 @@
+90 kt, 18001 lb. Height held on the collective. % per engine as the gauge reads
+    g  bank | torque | induced   drag    air   flap | coll   ft/min  stick fwd
+  1.00    0 |  52.0  |   17.6   13.4   17.1    3.1 | 0.46       +0    +0.23
+  1.40   44 |  70.9  |   33.2   13.6   24.5   -1.4 | 0.55       +0    +0.18
+  1.60   51 |  84.2  |   43.2   14.2   29.2   -3.8 | 0.60       +0    +0.17
+  1.80   56 |  99.6  |   54.5   15.0   34.2   -6.2 | 0.66       +0    +0.17

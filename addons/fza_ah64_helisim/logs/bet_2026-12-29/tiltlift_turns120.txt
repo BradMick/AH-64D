@@ -1,0 +1,6 @@
+120 kt, 18001 lb. Collective held at 0.622. % per engine as the gauge reads
+    g  bank | torque | induced   drag    air   flap | coll   ft/min  stick fwd
+  1.00    0 |  72.0  |   13.9   12.8   30.9   13.7 | 0.62       +0    +0.45
+  1.40   44 |  74.2  |   23.0   13.4   33.3    4.0 | 0.62     -438    +0.34
+  1.80   56 |  68.1  |   34.5   15.7   26.4   -9.1 | 0.62    -1185    +0.26
+  2.00   60 |  60.4  |   41.1   19.0   17.4  -17.8 | 0.62    -1713    +0.23

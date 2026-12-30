@@ -1,0 +1,18 @@
+loopbench.py C:\Users\benja\AppData\Local\Arma 3\Arma3_x64_2026-12-29_17-17-13.rpt --t0 38 --secs 9 --step 1.0 --hover set/pack
+From t 38.0: 9 kt, 12 ft, 8171 kg, torque 80%. foot / ball / sideslip / yaw rate (deg/s, + nose right)
+      t  coll torque    ft | flight                    | logged foot on rig        | set/pack
+    38.0 0.44   80%    12 | -0.52 +0.0430 -38.3  -0.2 | -0.52 +0.0423 -38.3  -0.0 | -0.52 +0.0423 -38.3  -0.0
+    39.0 0.44   82%    12 | -0.53 +0.0540 -33.0  +0.3 | -0.53 +0.0330 -33.5  +1.5 | -0.55 +0.0339 -33.0  +0.7
+    40.0 0.45   82%    12 | -0.54 +0.0490 -23.9  +0.3 | -0.54 +0.0317 -30.6  +1.7 | -0.57 +0.0327 -29.0  +0.3
+    41.0 0.51   98%    13 | -0.60 +0.0540 -14.3  +1.6 | -0.60 +0.0368 -20.1  +2.7 | -0.63 +0.0368 -16.1  +0.2
+    42.0 0.50  100%    17 | -0.63 +0.0570  -0.8  +0.7 | -0.63 +0.0359  -7.3  +0.7 | -0.63 +0.0337  -3.0  +0.3
+    43.0 0.50   98%    22 | -0.65 +0.0600  +7.5  +0.0 | -0.65 +0.0284  +3.4  +0.0 | -0.65 +0.0270  +6.8  +0.1
+    44.0 0.50  101%    29 | -0.66 +0.0610 +10.9  -0.2 | -0.66 +0.0415  +4.8  -0.8 | -0.65 +0.0399  +7.6  -0.5
+    45.0 0.51  100%    37 | -0.57 +0.0580 +12.8  +3.6 | -0.57 +0.0311  -0.7  +3.6 | -0.66 +0.0338  +4.4  -0.3
+    46.0 0.50  100%    46 | -0.55 +0.0580 +12.3  +4.6 | -0.55 +0.0289  -2.7  +3.9 | -0.65 +0.0286  +6.1  -0.3
+    47.0 0.50  100%    54 | -0.55 +0.0590 +11.1  +5.2 | -0.55 +0.0338  -3.1  +4.5 | -0.62 +0.0317  +7.7  +1.4
+Each press: most yaw rate its way, deg/s; after the release, seconds to stop in, then deg the nose came back and went on; deg moved by the next press
+  press             asks | flight                           | logged foot on rig               | set/pack
+largest yaw rate deg/s | largest sideslip deg | largest ball g | seconds the ball is outside 0.006 | foot range | fastest stroke pedal/s
+  logged foot on rig            5 |  38.3 | 0.043 |   9.1 | -0.66 .. -0.52 | 0.63
+  set/pack                      1 |  38.3 | 0.042 |   9.1 | -0.67 .. -0.52 | 0.39

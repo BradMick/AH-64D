@@ -1,0 +1,2 @@
+root 2.6 pedal +0.0: torque 16.4% = main induced 0.7 drag 15.2 other 0.0, tail 0.5, gearbox 0.0 | correction 1.38, blade pitch at 75% -3.15 deg, thrust 843 lb
+root 2.6 pedal -0.3: torque 17.9% = main induced 0.7 drag 15.2 other 0.0, tail 2.0, gearbox 0.0 | correction 1.38, blade pitch at 75% -3.15 deg, thrust 843 lb
