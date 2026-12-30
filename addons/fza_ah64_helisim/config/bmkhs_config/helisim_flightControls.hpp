@@ -59,6 +59,6 @@
     pidAutoPedalNtt[]   = {0.02083, 0.005556, 0.04167, 1.00};
     pidAutoPedalAero[]  = {1.666, 5.556, 0.02083, 0.75};
     //Keyboard auto taxi: cyclic per kt of taxi speed error
-    pidAutoTaxi[]       = {0.03884, 0.007772, 0, 0.15};
+    pidAutoTaxi[]       = {0.01942, 0.003886, 0, 0.15};
     //Its roll, rolling on the wheels: cyclic per deg/s of roll rate, the limit the most cyclic
-    pidAutoTaxiRoll[]   = {0, 0.1351, 0, 0.30};
+    pidAutoTaxiRoll[]   = {0, 0.06755, 0, 0.30};
