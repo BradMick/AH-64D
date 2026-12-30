@@ -48,8 +48,8 @@
     //A held key and full mouse travel ask the rotors' pitchRate, rollRate and yawRate, a tap a quarter of it: helisim_simpleRotor.hpp
     autoPedalTaxiRate     = 20;       //deg/s a held pedal asks on the wheels
     //Keyboard rate command, sized to this aircraft's control authority: control per deg/s of rate error
-    pidRateCommandPitch[] = {0.02266, 0.1133, 0.0002266, 1.0};
-    pidRateCommandRoll[]  = {0.02028, 0.1014, 0.0002026, 1.0};
+    pidRateCommandPitch[] = {0.01133, 0.02266, 0.0001133, 1.0};
+    pidRateCommandRoll[]  = {0.01014, 0.02028, 0.0001013, 1.0};
     //Yaw: tuned on loopbench.py for 60 deg/s in the hover, tested again 2026-12-28: 48 left and 37 right after 3.2 s, the SAS in.
     pidRateCommandYaw[]   = {0.03, 0.01, 0.01, 1.0};
     //Auto-pedal - the pilot's feet: the limit is the whole pedal (the hover alone takes 0.30 left). Ntt: low enough that

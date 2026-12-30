@@ -450,3 +450,16 @@
 2026-12-30 08:06:48  helisim_rotor.hpp  -  rotorTorqueCorrection[]  0 cells changed
 2026-12-30 08:06:48  helisim_rotor.hpp  -  rotorGroundEffect
     unchanged
+2026-12-30 09:01:41  helisim_airfoils.hpp  name=Modern Blade Table  name
+    NACA 23012 Mach -> Modern Blade Table
+2026-12-30 09:01:41  helisim_rotor.hpp  type=main  airfoil
+    NACA 23012 Mach -> Modern Blade Table
+2026-12-30 09:01:41  helisim_airfoils.hpp  name=Early Blade Table  table[]  19 rows, Mach 0.3 0.5 0.6 0.7 0.8
+    Airfoil05 added
+    NACA 0012 with Mach
+2026-12-30 09:13:41  helisim_flightControls.hpp  -  pidRateCommandPitch[], pidRateCommandRoll[]
+    pitch ki: 0.1133 -> 0.02266
+    roll ki: 0.1014 -> 0.02028
+2026-12-30 09:27:17  helisim_flightControls.hpp  -  pidRateCommandPitch[], pidRateCommandRoll[]
+    pitch kp, kd: 0.02266, 0.0002266 -> 0.01133, 0.0001133
+    roll kp, kd: 0.02028, 0.0002026 -> 0.01014, 0.0001013
