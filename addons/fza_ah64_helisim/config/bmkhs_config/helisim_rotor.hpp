@@ -16,9 +16,9 @@
             damageRole       = "mainRotor";
             animSource       = "rotorH";
             numBlades        = 4;
-            pivot[]          = {0.00, 2.06, 0.000};   //m
+            pivot[]          = {0.00, 2.025, 0.000};  //m
             rotation[]       = {0.0, 0.0, 0.0};       //deg
-            mastLength       = 0.70;      //m
+            mastLength       = 0.763;     //m
             gearRatio        = 72.291;
 
             airfoil          = "Modern Blade Table";
@@ -37,35 +37,44 @@
             rollMin          = -10.5;
             rollMid          =   0.0;
             rollMax          =   7.0;
-            collMin          =   1.0;
+            collMin          =   3.2;
             collMid          =   0.0;
             collMax          =  19.0;
 
             pitchRate        = 80;        //deg/s
             rollRate         = 100;
 
-            groundEffect     = 4.2730;
+            groundEffect     = 4.5920;
             //kt, factor
             torqueCorrection[] =
             {
-             {  0, 1.0616}
-            ,{ 20, 1.0227}
-            ,{ 40, 0.9405}
-            ,{ 60, 0.8102}
-            ,{130, 0.8102}
+             {  0, 1.0000}
+            ,{ 10, 0.9709}
+            ,{ 20, 0.9492}
+            ,{ 30, 0.9256}
+            ,{ 40, 0.8611}
+            ,{ 50, 0.8079}
+            ,{ 60, 0.7859}
+            ,{ 70, 0.7641}
+            ,{ 80, 0.7734}
+            ,{ 90, 0.7970}
+            ,{100, 0.8168}
+            ,{110, 0.8633}
+            ,{120, 0.9044}
+            ,{130, 0.9632}
             };
             //kt, share
             sideForceCorrection[] =
             {
-             {  0, 0.03220}
-            ,{ 20, 0.50401}
-            ,{ 40, 0.26349}
-            ,{ 70, 0.43732}
-            ,{ 90, 0.41875}
-            ,{100, 0.42397}
-            ,{120, 0.45214}
-            ,{130, 0.47384}
-            ,{140, 0.49320}
+             {  0, -0.01245}
+            ,{ 20,  0.46815}
+            ,{ 40,  0.20046}
+            ,{ 70,  0.40321}
+            ,{ 90,  0.36693}
+            ,{100,  0.36435}
+            ,{120,  0.39234}
+            ,{130,  0.41614}
+            ,{140,  0.44443}
             };
         };
 
@@ -75,9 +84,9 @@
             damageRole       = "tailRotor";
             animSource       = "rotorVUser";
             numBlades        = 4;
-            pivot[]          = {0.00, -6.98, -0.075}; //m
+            pivot[]          = {0.00, -7.192, -0.033}; //m
             rotation[]       = {0.0, 90.0, 0.0};      //deg
-            mastLength       = -0.87;     //m
+            mastLength       = -0.85;     //m
             gearRatio        = 14.90;
 
             airfoil          = "NACA 0012";

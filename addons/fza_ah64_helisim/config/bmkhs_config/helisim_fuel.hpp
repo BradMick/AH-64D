@@ -59,7 +59,7 @@
     class FuelTanks {
         class FuelTank01 {
             variableName = "fwdTank";
-            arm[]     = {0.000, 2.542, 0.000};
+            arm[]     = {0.000, 2.620, 0.000};
             capacity  = 473.1;      //1043lbs
             lowFuelKg = 109.0;
             removable = 0;
@@ -67,7 +67,7 @@
         };
         class FuelTank02 {          //centre cell (robbie), shares the ammo bay position
             variableName = "ctrTank";
-            arm[]     = {0.000, 0.944, 0.000};
+            arm[]     = {0.000, 1.022, 0.000};
             capacity  = 300.9;      //663lbs
             lowFuelKg = 0.0;
             removable = 1;
@@ -79,7 +79,7 @@
         };
         class FuelTank03 {
             variableName = "aftTank";
-            arm[]     = {0.000, -0.077, 0.000};
+            arm[]     = {0.000, 0.001, 0.000};
             capacity  = 668.6;      //1474lbs
             lowFuelKg = 118.0;
             removable = 0;

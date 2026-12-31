@@ -27,9 +27,9 @@
     inertiaProducts[] = {0, 0, 2513};          //kg m2
 
     //Fuselage station datum and CG limits
-    fsDatum             = 6.4;      //m, station 0 reference
-    fwdCgLimit          = 1.295;    //m, 201 in
-    aftCgLimit          = 1.142;    //m, 207 in
+    fsDatum             = 6.478;      //m, station 0 reference
+    fwdCgLimit          = 1.373;    //m, 201 in
+    aftCgLimit          = 1.220;    //m, 207 in
     comCorrection[]     = {0.0, 0.0, 0.500};
     //Casual mode center of mass
     casualModeCom[]     = {0.0, 2.06, -0.075};
@@ -52,14 +52,14 @@
     numSeats = 2;
     class Seats {
         class Seat01 {  //CPG, front
-            arm[]      = {0.000, 4.312, 0.000};
+            arm[]      = {0.000, 4.390, 0.000};
             mass       = 100.0;
             role       = "gunner";
             turret[]   = {0};
             cargoIndex = -1;
         };
         class Seat02 {  //PLT, rear
-            arm[]      = {0.000, 2.760, 0.000};
+            arm[]      = {0.000, 2.838, 0.000};
             mass       = 100.0;
             role       = "driver";
             turret[]   = {};
@@ -77,10 +77,10 @@
     //when looking a magazine up by index.
     numStations = 4;
     class Stations {
-        class Station01 { arm[] = {-2.160, 1.345, 0.000}; pylons[] = { 1,  2,  3,  4}; };
-        class Station02 { arm[] = {-1.500, 1.345, 0.000}; pylons[] = { 5,  6,  7,  8}; };
-        class Station03 { arm[] = { 1.500, 1.345, 0.000}; pylons[] = { 9, 10, 11, 12}; };
-        class Station04 { arm[] = { 2.160, 1.345, 0.000}; pylons[] = {13, 14, 15, 16}; };
+        class Station01 { arm[] = {-2.160, 1.423, 0.000}; pylons[] = { 1,  2,  3,  4}; };
+        class Station02 { arm[] = {-1.500, 1.423, 0.000}; pylons[] = { 5,  6,  7,  8}; };
+        class Station03 { arm[] = { 1.500, 1.423, 0.000}; pylons[] = { 9, 10, 11, 12}; };
+        class Station04 { arm[] = { 2.160, 1.423, 0.000}; pylons[] = {13, 14, 15, 16}; };
     };
 
     //INTERNAL MAGAZINES. Rounds carried inside the airframe rather than on a pylon.
@@ -89,7 +89,7 @@
     class Magazines {
         class Mag01 {  //M230 30mm
             match       = "m230";
-            arm[]       = {0.000, 0.944, 0.000};
+            arm[]       = {0.000, 1.022, 0.000};
             massPerRound = 0.35;
         };
     };
