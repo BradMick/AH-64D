@@ -30,7 +30,7 @@
             numElements    = 4;
             airfoil        = "NACA 0012";
             chordLinePos   = 0.25;
-            dynPressureRatio = 0.85;
+            dynPressureRatio = 0.70;
             //incidence deg; columns airspeed kt, rows collective 0 to 1
             heliSimStabTable[] =
             {
