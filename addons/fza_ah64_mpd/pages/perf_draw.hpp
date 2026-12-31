@@ -42,18 +42,18 @@
         width = 3;
         points[] = {
             //Left side, vertical
-            {{0.270, 0.985}, 1}, 
+            {{0.270, 0.985}, 1},
             {{0.270, 0.925}, 1}, {},
             //Left side, top horizontal
-            {{0.270, 0.925}, 1}, 
+            {{0.270, 0.925}, 1},
             {{0.355, 0.925}, 1}, {},
-            {{0.270, 0.925}, 1}, 
+            {{0.270, 0.925}, 1},
             {{0.355, 0.925}, 1}, {},
             //Right side, top horizontal
-            {{0.550, 0.925}, 1}, 
+            {{0.550, 0.925}, 1},
             {{0.635, 0.925}, 1}, {},
             //Right side, vertical
-            {{0.635, 0.925}, 1}, 
+            {{0.635, 0.925}, 1},
             {{0.635, 0.985}, 1}, {},
         };
     };
@@ -175,11 +175,11 @@
             width = 6;
             points[] = {
                 //Horizontal line
-                {{0.290, 0.880}, 1}, 
+                {{0.290, 0.880}, 1},
                 {{0.910, 0.880}, 1}, {},
                 //Vertical line
-                {{0.520, 0.880}, 1},
-                {{0.520, 0.850}, 1}, {},
+                {"Perf_Cg", {0, 0.880}, 1},
+                {"Perf_Cg", {0, 0.850}, 1}, {},
                 //Left triangle
                 {{0.315, 0.875}, 1},
                 {{0.335, 0.863}, 1},
@@ -233,10 +233,10 @@
 
         MPD_BOX_C(CUR,  MPD_POS_BUTTON_TB_2_X, MPD_POS_BUTTON_B_Y, 3)
         MPD_TEXT_C(CUR,  MPD_POS_BUTTON_TB_2_X, MPD_POS_BUTTON_B_Y, MPD_TEXT_STATIC("CUR"))
-        
+
         MPD_BOX_BAR_B(MAX, MPD_POS_BUTTON_TB_3_X, MPD_POS_BUTTON_B_Y)
         MPD_TEXT_C(MAX,  MPD_POS_BUTTON_TB_3_X, MPD_POS_BUTTON_B_Y, MPD_TEXT_STATIC("MAX"))
-        
+
         MPD_BOX_BAR_B(PLAN, MPD_POS_BUTTON_TB_4_X, MPD_POS_BUTTON_B_Y)
         MPD_TEXT_C(PLAN, MPD_POS_BUTTON_TB_4_X, MPD_POS_BUTTON_B_Y, MPD_TEXT_STATIC("PLAN"))
 

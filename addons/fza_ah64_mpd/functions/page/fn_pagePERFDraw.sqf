@@ -10,11 +10,12 @@ private _config  = configOf _heli >> "BMKHS_HeliSim";
 private _pa      = ((round ((_heli getVariable ["bmkhs_barAlt", 0.0]) / 10) * 10) max 0) min 20000;  //feet, the PA readout's 10 ft steps
 private _fat     = _heli getVariable "bmkhs_fat";
 private _gwt     = (_heli getVariable "bmkhs_gwt") * KG_TO_LBS;
-private _cg      = (_heli getVariable "bmkhs_cg") * M_TO_INCHES;
+private _cg      = ((_heli getVariable "bmkhs_fsDatum") - (_heli getVariable "bmkhs_cg")) * M_TO_INCHES;  //fuselage station
 _heli setUserMFDText [MFD_INDEX_OFFSET(MFD_TEXT_IND_PERF_PA),  _pa  toFixed 0];
 _heli setUserMFDText [MFD_INDEX_OFFSET(MFD_TEXT_IND_PERF_FAT), _fat toFixed 0];
 _heli setUserMFDText [MFD_INDEX_OFFSET(MFD_TEXT_IND_PERF_GWT), _gwt toFixed 0];
 _heli setUserMFDText [MFD_INDEX_OFFSET(MFD_TEXT_IND_PERF_CG), _cg toFixed 1];
+_heli setUserMFDValue [MFD_INDEX_OFFSET(MFD_IND_PERF_CG), (_cg max 200.5) min 207.6];  //the ends of its line, perf_bones.hpp
 
 // A torque in whole percent against HeliSim's dual or single engine limits: 0 up to the first, 2 past the last, 1 between
 private _engine  = (_heli getVariable "bmkhs_engines") # 0;

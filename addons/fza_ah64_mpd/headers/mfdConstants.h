@@ -593,6 +593,7 @@
 #define MFD_IND_PERF_MAX_TQ_DE_RANGE 4
 #define MFD_IND_PERF_MAX_TQ_SE_RANGE 5
 #define MFD_IND_PERF_IND_TQ_RANGE    6
+#define MFD_IND_PERF_CG              7
 
 //DTU Page
 #define MFD_IND_DTU_SUBPAGE 0
