@@ -1,0 +1,26 @@
+ INFO Config loaded for BMKHS HeliSim Core 1.7.0.0
+ INFO Running checks
+ INFO Validated 0 files for binarization
+ INFO Running hook: pre_build/version_files.rhai
+ INFO [pre_build/version_files.rhai] Generated version.hpp for 1 addon(s) (hash: 133e064f)
+ INFO Rapified 1 addon configs
+ INFO Compiled 224 sqf files
+ INFO Checked 0 stringtables
+ INFO HEMTT 1.25.0 is available, please update
+ INFO Config loaded for BMKHS HeliSim Core 1.7.0.0
+ INFO Creating `build` version
+ INFO Validated 0 files for binarization
+ INFO Running hook: pre_build/version_files.rhai
+ INFO [pre_build/version_files.rhai] Generated version.hpp for 1 addon(s) (hash: 133e064f)
+ INFO Generated 1 texture headers
+ INFO Rapified 1 addon configs
+ INFO Compiled 224 sqf files
+ INFO Checked 0 stringtables
+ INFO Built 1 PBOs
+ INFO Copied 37 files
+Build Summary:
+  PBOs  : 1.95 MB
+  Files : 1.64 MB
+  Total : 3.59 MB (↑300.00 B from last build)
+
+ INFO HEMTT 1.25.0 is available, please update

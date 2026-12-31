@@ -1,0 +1,30 @@
+ INFO Config loaded for AH-64D Apache Longbow 3.0.0.0
+ INFO Creating `build` version
+ INFO Validated 51 files for binarization
+ INFO Running hook: pre_build/inline_fcr_display_js.rhai
+ INFO [pre_build/inline_fcr_display_js.rhai] FCR icon atlas: 22 icons
+ INFO Running hook: pre_build/inline_ihadss_js.rhai
+ INFO Running hook: pre_build/inline_manual_js.rhai
+ INFO Running hook: pre_build/inline_minigame_js.rhai
+ INFO Running hook: pre_build/inline_mpd_fcrvideo_js.rhai
+ INFO Running hook: pre_build/inline_mpd_tsd_js.rhai
+ INFO Running hook: pre_build/inline_mpd_video_js.rhai
+ INFO Running hook: pre_build/inline_planner_js.rhai
+ INFO Running hook: pre_build/version_files.rhai
+ INFO [pre_build/version_files.rhai] Generated version.hpp for 34 addons (hash: 36f76e28)
+ INFO Binarized 51 files
+ INFO Generated 10 texture headers
+ INFO Rapified 73 addon configs
+ INFO Auto-added 3 units
+ INFO Compiled 631 sqf files
+ INFO Checked 11 stringtables
+ INFO Built 34 PBOs
+ INFO Running hook: post_build/normalize_pbo_names.rhai
+ INFO [post_build/normalize_pbo_names.rhai] normalize_pbo_names: scanned 3 dirs, renamed 34 file(s)
+ INFO Copied 5 files
+Build Summary:
+  PBOs  : 238.61 MB
+  Files : 650.28 KB
+  Total : 239.24 MB (↑6.65 KB from last build)
+
+ INFO HEMTT 1.25.0 is available, please update
