@@ -16,14 +16,14 @@
     class FMC {
         class Sas {
             gate[]      = {"bmkhs_fltCtrlsSupplied", "bmkhs_dcBusOn"};
-            pitch[]     = {0.00755, 0, 0.00002643, 0.00};
+            pitch[]     = {0.015, 0, 0.0000525, 0.00};
             roll[]      = {0.01351, 0, 0.00004729, 0.00};
             yaw[]       = {0.01445, 0.002417, 0.001223, 0.002523};
         };
         class AttitudeHold {
             gate[]      = {"bmkhs_fltCtrlsSupplied", "bmkhs_dcBusOn"};
             subModes[]  = {"pos", "vel", "att"};
-            posPitch[]  = {0.05814, 0.00272, 0.04683, 0.1};     //position / velocity hold
+            posPitch[]  = {0.025, 0.003, 0.2, 0.1};     //position / velocity hold
             posRoll[]   = {0.03782, 0.004863, 0.06215, 0.1};
             attPitch[]  = {0.06985, 0.001887, 0.03397, 0.1};
             attRoll[]   = {0.05406, 0.002028, 0.02433, 0.1};
