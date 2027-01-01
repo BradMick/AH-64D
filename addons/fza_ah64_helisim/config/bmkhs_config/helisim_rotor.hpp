@@ -21,7 +21,7 @@
             mastLength       = 0.763;     //m
             gearRatio        = 72.291;
 
-            airfoil          = "Modern Blade Table";
+            airfoil          = "AH-64D Main Rotor Table";
             bladeRadius      = 7.315;     //m
             bladeChord       = 0.533;     //m
             bladeMass        = 72.108;    //kg
@@ -32,13 +32,10 @@
             delta3           = 0.0;       //deg per deg
 
             pitchMin         = -10.0;     //deg
-            pitchMid         =   0.0;
             pitchMax         =  20.0;
             rollMin          = -10.5;
-            rollMid          =   0.0;
             rollMax          =   7.0;
             collMin          =   3.2;
-            collMid          =   0.0;
             collMax          =  19.0;
 
             pitchRate        = 80;        //deg/s
@@ -63,6 +60,7 @@
             ,{120, 0.8382}
             ,{130, 0.8862}
             };
+            sideForceHeight  = -0.895;    //m
             //kt, share
             sideForceCorrection[] =
             {
@@ -100,13 +98,10 @@
             delta3           = 0.5;       //deg per deg
 
             pitchMin         =   0.0;     //deg
-            pitchMid         =   0.0;
             pitchMax         =   0.0;
             rollMin          =   0.0;
-            rollMid          =   0.0;
             rollMax          =   0.0;
             collMin          = -15.0;
-            collMid          =   6.0;
             collMax          =  27.0;
 
             yawRate          = 60;        //deg/s

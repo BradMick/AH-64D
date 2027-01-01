@@ -55,8 +55,10 @@ private _rtrRPM     = _heli getVariable ["bmkhs_rtrRpm",          0.0];
 private _rotorPhase = (_heli animationSourcePhase "rotorHUser") mod 1;
 
 // ── Effective values ──────────────────────────────────────────────────────────
-private _effPitch = [[_cyclicFwd,  _ftPitch] call bmkhs_fnc_inputFromTrim, -1.0, 1.0] call BIS_fnc_clamp;
-private _effRoll  = [[_cyclicBank, _ftRoll]  call bmkhs_fnc_inputFromTrim, -1.0, 1.0] call BIS_fnc_clamp;
+//From where the cyclic is rigged neutral, the blades level
+(_heli getVariable ["bmkhs_cyclicNeutral", [0.0, 0.0]]) params ["_levelPitch", "_levelRoll"];
+private _effPitch = [[_cyclicFwd,  _ftPitch] call bmkhs_fnc_inputCyclic, _levelPitch] call bmkhs_fnc_inputFromNeutral;
+private _effRoll  = [[_cyclicBank, _ftRoll]  call bmkhs_fnc_inputCyclic, _levelRoll]  call bmkhs_fnc_inputFromNeutral;
 private _effPedal = [[_pedal,      _ftPedal] call bmkhs_fnc_inputFromTrim, -1.0, 1.0] call BIS_fnc_clamp;
 
 #define CYCLIC_BLADE_PCT  0.5

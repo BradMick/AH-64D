@@ -27,8 +27,10 @@ private _ftPitch    = _heli getVariable ["bmkhs_forceTrimPosPitch",   0.0];
 private _ftRoll     = _heli getVariable ["bmkhs_forceTrimPosRoll",    0.0];
 private _collective = _heli getVariable ["bmkhs_collectiveOutput", 0.0];
 
-private _effPitch = [[_cyclicFwd,  _ftPitch] call bmkhs_fnc_inputFromTrim, -1.0, 1.0] call BIS_fnc_clamp;
-private _effRoll  = [[_cyclicBank, _ftRoll]  call bmkhs_fnc_inputFromTrim, -1.0, 1.0] call BIS_fnc_clamp;
+//From where the cyclic is rigged neutral, the blades level
+(_heli getVariable ["bmkhs_cyclicNeutral", [0.0, 0.0]]) params ["_levelPitch", "_levelRoll"];
+private _effPitch = [[_cyclicFwd,  _ftPitch] call bmkhs_fnc_inputCyclic, _levelPitch] call bmkhs_fnc_inputFromNeutral;
+private _effRoll  = [[_cyclicBank, _ftRoll]  call bmkhs_fnc_inputCyclic, _levelRoll]  call bmkhs_fnc_inputFromNeutral;
 
 [_heli, "plt_cyclic_pitch", _effPitch,   8] call fza_anim_fnc_updateAnimations;
 [_heli, "plt_cyclic_bank",  _effRoll,    8] call fza_anim_fnc_updateAnimations;
