@@ -1,7 +1,0 @@
-The DLL's flight model. 8165 kg (18001 lb), density 1.2250, wings level
-   kt | flight          | nose    | sideslip | coll  | ft/min | stick fwd  left | pedal  | torque | stabilator
-[BMKHS] DAMAGE CONFIG ERROR: no hitpoint declares role 'transmission'. That component cannot be damaged. Add bmkhsRole = "transmission" to the hitpoint that represents it.
-  120 | level           |  -4.52  |  +2.97   | 0.615 |     +0 | +0.554    +0.107 | +0.053 |  73.3% |  +1.8
-  120 | collective down | -14.60  |  +1.18   | 0.000 |  -4526 | -0.232    -0.042 | +0.367 |   4.0% |  +5.0
-  130 | level           |  -5.35  |  +2.96   | 0.683 |     +0 | +0.625    +0.103 | +0.055 |  87.0% |  +1.5
-  130 | collective down | -16.45  |  +1.24   | 0.000 |  -5006 | -0.211    -0.063 | +0.404 |   7.0% |  +5.0

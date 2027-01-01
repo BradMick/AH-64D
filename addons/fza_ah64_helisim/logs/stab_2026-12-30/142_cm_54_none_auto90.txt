@@ -1,3 +1,0 @@
-90 kt, 18001 lb. Collective held at 0.482. % per engine as the gauge reads
-    g  bank | torque | induced   drag    air   flap | coll   ft/min  stick fwd | cone  tilt aft   right | mast to the air
-  1.00    0 |  -3.5  |    9.9   20.0  -40.3   -2.9 | 0.00    -3518    +0.00    |  3.9    +1.3   +0.8 |  +16.6
